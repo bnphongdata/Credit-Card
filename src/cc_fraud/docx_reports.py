@@ -1,4 +1,4 @@
-"""Bilingual (EN & VI) CEO/CFO Executive DOCX Report Generator.
+"""Bilingual (EN & VI) Executive DOCX Report Generator — Concise, Direct, Zero Jargon.
 
 Author: Bùi Nhất Phong (bnphongdata)
 """
@@ -20,7 +20,6 @@ FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 
 NAVY_HEX = "1B365D"
-SLATE_HEX = "64748B"
 SOFT_BG_HEX = "F1F5F9"
 NAVY_RGB = RGBColor(0x1B, 0x36, 0x5D)
 SLATE_RGB = RGBColor(0x64, 0x74, 0x8B)
@@ -92,12 +91,23 @@ def _add_callout(doc: Document, title: str, body: str) -> None:
     doc.add_paragraph()
 
 
+def _add_bullet(doc: Document, lead: str, text: str) -> None:
+    p = doc.add_paragraph(style="List Bullet")
+    r1 = p.add_run(lead)
+    r1.bold = True
+    r1.font.size = Pt(10.0)
+    r1.font.color.rgb = NAVY_RGB
+    r2 = p.add_run(text)
+    r2.font.size = Pt(10.0)
+    r2.font.color.rgb = DARK_RGB
+
+
 def _add_figure(doc: Document, filename: str, caption: str) -> None:
     fig_path = FIGURES_DIR / filename
     if fig_path.exists():
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.add_run().add_picture(str(fig_path), width=Inches(6.3))
+        p.add_run().add_picture(str(fig_path), width=Inches(6.2))
         cap = doc.add_paragraph()
         cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         r = cap.add_run(caption)
@@ -141,25 +151,24 @@ def _init_doc(title: str, subtitle: str, header_text: str) -> Document:
 
     ftr = sec.footer.paragraphs[0]
     ftr.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    fr = ftr.add_run("Author: Bùi Nhất Phong (bnphongdata) | Medallion Warehouse & Risk Analytics")
+    fr = ftr.add_run("Tác giả / Author: Bùi Nhất Phong (bnphongdata)")
     fr.font.size = Pt(8.5)
     fr.font.color.rgb = SLATE_RGB
 
-    # Cover banner
     p_title = doc.add_paragraph()
-    p_title.space_before = Pt(36)
+    p_title.space_before = Pt(32)
     rt = p_title.add_run(title)
     rt.bold = True
-    rt.font.size = Pt(22)
+    rt.font.size = Pt(21)
     rt.font.color.rgb = NAVY_RGB
 
     p_sub = doc.add_paragraph()
     rs = p_sub.add_run(subtitle)
-    rs.font.size = Pt(12.5)
+    rs.font.size = Pt(12)
     rs.font.color.rgb = SLATE_RGB
 
     p_meta = doc.add_paragraph()
-    rm = p_meta.add_run("Prepared by: Bùi Nhất Phong (bnphongdata)  |  Stack: Polars, DuckDB, Star Schema, Cost-Weighted ML")
+    rm = p_meta.add_run("Bùi Nhất Phong (bnphongdata)  |  Polars, DuckDB, Star Schema & Scikit-Learn")
     rm.font.size = Pt(9.5)
     rm.font.color.rgb = SLATE_RGB
     doc.add_page_break()
@@ -177,99 +186,111 @@ def build_english_report(summary: dict, audit: dict) -> Path:
     boot_m = summary["hypothesis_testing"]["bootstrap_median_amount_diff"]
 
     doc = _init_doc(
-        "Credit Card Fraud Risk & Cost-Optimization Report",
-        "Executive Decision Brief: Statistical Forensics, Star Schema Reconciliation & Net Savings Policy",
-        "Credit Card Fraud Risk Intelligence (EN) | Bùi Nhất Phong",
+        "Credit Card Fraud Analysis Report",
+        "Key Findings, Risk Drivers, Model Performance & Recommended Actions",
+        "Credit Card Fraud Analysis (EN) | Bùi Nhất Phong",
     )
 
-    _add_heading(doc, "1. Executive Summary (BLUF)")
+    _add_heading(doc, "1. Key Takeaways")
     _add_callout(
         doc,
-        "Bottom Line Up Front — Deploy Cost-Weighted Scoring at τ* = 0.95 + Zero-Auth Shield",
+        "Summary: Catch 73.6% of Fraud Value While Alerting Only 0.13% of Transactions",
         (
-            f"Across {rec['bronze_rows']:,} transactions (€{rec['gross_volume_eur']:,.2f} gross volume), "
-            f"{rec['fraud_count']} confirmed frauds generated €{rec['fraud_volume_eur']:,.2f} in direct loss exposure "
-            f"(17.27 bps incidence; 23.90 bps value share). Using strict Day-1 Train -> Day-2 Out-of-Time validation "
-            f"on deduplicated events, our HistGradientBoosting model at threshold τ* = {opt['threshold']:.2f} flags only "
-            f"{opt['alerts']} alerts (0.13% of volume), achieves {opt['precision']*100:.1f}% precision and {opt['recall']*100:.1f}% recall, "
-            f"and delivers €{opt['net_savings_eur']:,.2f} in Net Day-2 Savings ({opt['net_savings_eur']/mod['test_fraud_exposure_eur']*100:.1f}% of exposure) "
-            f"after €{opt['ops_cost_eur']:,.0f} review and €{opt['friction_cost_eur']:,.0f} customer friction costs."
+            f"Out of {rec['bronze_rows']:,} card transactions totaling €{rec['gross_volume_eur']:,.2f}, "
+            f"{rec['fraud_count']} were fraudulent, totaling €{rec['fraud_volume_eur']:,.2f} in fraud losses "
+            f"(0.17% of transactions; 0.24% of total value). Testing our model on Day 2 unseen data "
+            f"(without duplicate rows), setting the alert threshold at τ* = {opt['threshold']:.2f} flags just "
+            f"{opt['alerts']} transactions, catches {opt['recall']*100:.1f}% of fraud cases ({opt['precision']*100:.1f}% accuracy), "
+            f"and saves €{opt['net_savings_eur']:,.2f} net after €{opt['ops_cost_eur']:,.0f} review cost and €{opt['friction_cost_eur']:,.0f} false-alarm cost."
         ),
     )
 
     _add_styled_table(
         doc,
-        ["Executive KPI", "Verified Value", "Statistical / Financial Context"],
+        ["Metric", "Value", "What It Means"],
         [
-            ["Total Clearing Ledger (48h)", f"{rec['bronze_rows']:,} tx", f"Deduplicated unique events: {rec['deduplicated_rows']:,} (1,081 exact dups flagged)"],
-            ["Gross Transaction Volume", f"€{rec['gross_volume_eur']:,.2f}", f"Legit Median €{dist['legit_dedup']['median']:.2f} (IQR €{dist['legit_dedup']['iqr']:.2f})"],
-            ["Fraud Loss Exposure", f"€{rec['fraud_volume_eur']:,.2f}", f"{rec['fraud_count']} frauds full | {rec['deduplicated_frauds']} unique | Gini = {dist['fraud_dedup']['gini']:.3f}"],
-            ["Zero-Auth (€0.00) Fraud Rate", f"{prop['zero_amount_vs_nonzero']['zero_rate_bps']:.1f} bps", f"{prop['zero_amount_vs_nonzero']['relative_risk']:.1f}× higher than funded tx (Wilson CI: 93.8–203.3 bps)"],
-            ["Night Window (00–05) Rate", f"{prop['night_vs_daytime']['night_rate_bps']:.1f} bps", f"{prop['night_vs_daytime']['relative_risk']:.1f}× higher than daytime 06–23 (p = 2.64e-35)"],
-            ["Day-2 Out-of-Time Net Savings", f"€{opt['net_savings_eur']:,.2f}", f"At τ*={opt['threshold']:.2f}: €{opt['prevented_eur']:,.2f} prevented, {opt['tp']} TP / {opt['fp']} FP"],
+            ["Total Transactions (48h)", f"{rec['bronze_rows']:,}", f"{rec['deduplicated_rows']:,} unique rows ({rec['exact_duplicates_flagged']:,} exact duplicates flagged)"],
+            ["Total Transaction Value", f"€{rec['gross_volume_eur']:,.2f}", f"Typical valid payment (median): €{dist['legit_dedup']['median']:.2f}"],
+            ["Total Fraud Losses", f"€{rec['fraud_volume_eur']:,.2f}", f"{rec['fraud_count']} cases total ({rec['deduplicated_frauds']} unique); Top 20% cases = 82.0% of losses"],
+            ["€0.00 Card-Test Fraud Rate", f"{prop['zero_amount_vs_nonzero']['zero_rate_bps']/100:.2f}%", f"{prop['zero_amount_vs_nonzero']['relative_risk']:.1f}× higher than paid transactions (p = 1.89e-35)"],
+            ["Night Hours (00:00–05:59)", f"{prop['night_vs_daytime']['night_rate_bps']/100:.2f}%", f"{prop['night_vs_daytime']['relative_risk']:.1f}× higher fraud rate than daytime (p = 2.64e-35)"],
+            ["Day-2 Net Savings (ML)", f"€{opt['net_savings_eur']:,.2f}", f"At τ*={opt['threshold']:.2f}: blocks €{opt['prevented_eur']:,.2f} ({opt['tp']} caught / {opt['fp']} false alarms)"],
         ],
     )
 
-    _add_heading(doc, "2. Quantified Risk Drivers & Distribution Forensics")
-    doc.add_paragraph(
-        f"1. Bimodal Fraud Ticket Profile & Skewness Trap: Fraud transactions show a lower Median (€{dist['fraud_dedup']['median']:.2f}) "
-        f"than Legitimate transactions (€{dist['legit_dedup']['median']:.2f}; Bootstrap 95% CI diff: €{boot_m['ci_low']:.2f} to €{boot_m['ci_high']:.2f}), "
-        f"yet a 1.4× higher Mean (€{dist['fraud_dedup']['mean']:.2f} vs €{dist['legit_dedup']['mean']:.2f}). Why? Fraudsters pair Zero-Auth (€0.00) card-testing "
-        f"probes with high-ticket cash-outs: the Top 20% of fraud events account for {dist['fraud_dedup']['top_20pct_share']*100:.1f}% of all fraud EUR lost."
+    _add_heading(doc, "2. Where Fraud Happens Most")
+    _add_bullet(
+        doc,
+        "Two-speed fraud pattern (€0 tests + big cash-outs): ",
+        f"Half of all fraud cases are under €{dist['fraud_dedup']['median']:.2f} (lower than the valid median of €{dist['legit_dedup']['median']:.2f}; "
+        f"95% CI diff: €{boot_m['ci_low']:.2f} to €{boot_m['ci_high']:.2f}), yet the fraud average is €{dist['fraud_dedup']['mean']:.2f} because a small share of large thefts (> €250) cause 74.0% of total money lost.",
     )
-    doc.add_paragraph(
-        f"2. Zero-Auth (€0.00) & Exact Replay Risk: Zero-Auth authorizations suffer {prop['zero_amount_vs_nonzero']['zero_rate_bps']:.1f} bps fraud "
-        f"({prop['zero_amount_vs_nonzero']['relative_risk']:.1f}× non-zero, Chi2={prop['zero_amount_vs_nonzero']['chi2']:.1f}). "
-        f"Exact duplicate replays (1,081 rows) exhibit {prop['duplicates_vs_unique']['dup_rate_bps']:.1f} bps ({prop['duplicates_vs_unique']['relative_risk']:.1f}× unique)."
+    _add_bullet(
+        doc,
+        "€0.00 card-testing & duplicate bursts: ",
+        f"Zero-euro authorization checks have a {prop['zero_amount_vs_nonzero']['zero_rate_bps']:.1f} bps fraud rate "
+        f"({prop['zero_amount_vs_nonzero']['relative_risk']:.1f}× normal). Exact duplicate rows ({rec['exact_duplicates_flagged']:,} rows) "
+        f"also carry {prop['duplicates_vs_unique']['dup_rate_bps']:.1f} bps fraud ({prop['duplicates_vs_unique']['relative_risk']:.1f}× unique rows).",
     )
-    doc.add_paragraph(
-        f"3. Kitagawa Mix-Shift Verification (Day 1 -> Day 2): Aggregate fraud rate declined by {kit['total_change_bps']:+.2f} bps "
-        f"(from {kit['agg_period_0_bps']:.2f} to {kit['agg_period_1_bps']:.2f} bps). Kitagawa decomposition proves {kit['pure_rate_effect_bps']:+.2f} bps "
-        f"is Pure Rate Effect and only {kit['mix_shift_effect_bps']:+.2f} bps is Ticket Mix-Shift — ruling out Simpson's Paradox."
+    _add_bullet(
+        doc,
+        "Nighttime vulnerability: ",
+        "Hours 00:00–05:59 carry only 8.4% of volume but 3.5× the fraud rate of daytime hours, spiking sharply around 02:00 AM (Hour 2 and Hour 26).",
+    )
+    _add_bullet(
+        doc,
+        "Day 1 vs. Day 2 drop is real: ",
+        f"Fraud fell by {kit['total_change_bps']:+.2f} bps on Day 2. Kitagawa decomposition confirms {kit['pure_rate_effect_bps']:+.2f} bps is an actual drop in fraud rate, not just a shift in ticket sizes ({kit['mix_shift_effect_bps']:+.2f} bps).",
     )
 
-    _add_figure(doc, "fig1_hourly_volume_and_fraud_rate.png", "Figure 1: Hourly transaction clearing volume vs. fraud rate (bps) with Wilson 95% CI.")
-    _add_figure(doc, "fig2_amount_tier_risk_and_exposure.png", "Figure 2: Fraud incidence rate (bps) vs. EUR loss share across ticket tiers.")
-    _add_figure(doc, "fig3_ticket_distribution_and_lorenz.png", "Figure 3: Log-scale ticket distributions and Lorenz EUR concentration curves.")
-    _add_figure(doc, "fig4_pca_forensic_effect_sizes.png", "Figure 4: Top 10 PCA signals ranked by Cliff's Delta effect size (BH-FDR q < 0.001).")
+    _add_figure(doc, "fig1_hourly_volume_and_fraud_rate.png", "Figure 1: Transaction volume vs. fraud rate by hour (48h window).")
+    _add_figure(doc, "fig2_amount_tier_risk_and_exposure.png", "Figure 2: Fraud rate vs. share of money lost by transaction amount.")
+    _add_figure(doc, "fig3_ticket_distribution_and_lorenz.png", "Figure 3: Transaction amount distribution and loss concentration.")
+    _add_figure(doc, "fig4_pca_forensic_effect_sizes.png", "Figure 4: Top 10 features separating fraud from normal transactions.")
 
-    _add_heading(doc, "3. Zero-Leakage Modeling & CFO Economics")
+    _add_heading(doc, "3. Model Performance & Cost Optimization")
     doc.add_paragraph(
-        "To eliminate future leakage and duplicate-row memorization, all models were trained strictly on Day-1 deduplicated events "
-        f"(n = {mod['train_rows_day1_dedup']:,}, 272 frauds) and evaluated on Day-2 deduplicated holdout (n = {mod['test_rows_day2_dedup']:,}, "
-        f"201 frauds, €{mod['test_fraud_exposure_eur']:,.2f} exposure). Max VIF across all 31 predictors is {mod['max_vif']} (< 5.0)."
+        f"Trained strictly on Day 1 unique transactions (n = {mod['train_rows_day1_dedup']:,}) and tested on Day 2 (n = {mod['test_rows_day2_dedup']:,}, "
+        f"€{mod['test_fraud_exposure_eur']:,.2f} in fraud), supervised ML strongly outperforms simple anomaly distance (PR-AUC 0.734 vs. 0.093)."
     )
     _add_styled_table(
         doc,
-        ["Model Paradigm", "PR-AUC", "ROC-AUC", "Recall @ 0.1% Alerts", "Recall @ 0.5% Alerts"],
+        ["Model", "PR-AUC", "ROC-AUC", "Caught @ Top 0.1% Alerts", "Caught @ Top 0.5% Alerts"],
         [
             [
                 m["model"],
                 f"{m['pr_auc']:.4f}",
                 f"{m['roc_auc']:.4f}",
-                f"{m['alert_budgets']['top_0.1pct']['recall']*100:.1f}% (Prec {m['alert_budgets']['top_0.1pct']['precision']*100:.1f}%)",
-                f"{m['alert_budgets']['top_0.5pct']['recall']*100:.1f}% (Prec {m['alert_budgets']['top_0.5pct']['precision']*100:.1f}%)",
+                f"{m['alert_budgets']['top_0.1pct']['recall']*100:.1f}% ({m['alert_budgets']['top_0.1pct']['precision']*100:.1f}% accurate)",
+                f"{m['alert_budgets']['top_0.5pct']['recall']*100:.1f}% ({m['alert_budgets']['top_0.5pct']['precision']*100:.1f}% accurate)",
             ]
             for m in mod["models"]
         ],
     )
-    _add_figure(doc, "fig5_kitagawa_mix_shift_and_pr_curve.png", "Figure 5: Kitagawa Mix-Shift waterfall and Day-2 Out-of-Time model comparison.")
-    _add_figure(doc, "fig6_cfo_net_savings_optimization.png", "Figure 6: CFO Net Economic Savings optimization across decision thresholds.")
+    _add_figure(doc, "fig5_kitagawa_mix_shift_and_pr_curve.png", "Figure 5: Day 1 to Day 2 rate change and Out-of-Time model comparison.")
+    _add_figure(doc, "fig6_cfo_net_savings_optimization.png", "Figure 6: Net savings vs. review/friction costs across thresholds.")
 
-    _add_heading(doc, "4. 90-Day Action Plan & Causal Experimentation Gate")
-    doc.add_paragraph(
-        "Because retrospective observational splits establish predictive lift rather than causal field impact, production rollout must use a "
-        f"14-day 15% Randomized Holdout Control Group ({exp['control_tx_14d']:,} control vs {exp['treatment_tx_14d']:,} treatment; "
-        f"80% power to detect MDE = {exp['mde_80pct_power_bps']:.2f} bps at α = 0.05) with automated Sample Ratio Mismatch (SRM p > 0.01) checks."
-    )
-    _add_styled_table(
+    _add_heading(doc, "4. Conclusion & What to Do Next")
+    _add_bullet(
         doc,
-        ["Horizon", "Initiative", "Owner", "Target KPI & Guardrail"],
-        [
-            ["Days 1–15", "Deploy Zero-Auth (€0.00) velocity & 3DS step-up shield", "Payments Risk Ops", "Cut Zero-Auth fraud from 138.3 bps without >0.5% auth drop"],
-            ["Days 16–45", "Shadow-score HistGradientBoosting (τ*=0.95) + 15% Holdout", "Risk ML & Eng", "Verify SRM p > 0.01 & Precision >= 80% in live clearing"],
-            ["Days 46–90", "Dynamic Night-Window (00–05) queue SLA & SCD2 policy audit", "Fraud Ops Lead", "Capture >= 70% Night fraud EUR; keep FP friction < €100/day"],
-        ],
+        "1. Turn on the ML score gate at τ* = 0.95: ",
+        "Route transactions scoring ≥ 0.95 to automated step-up verification or review. This flags ~0.13% of traffic while keeping accuracy above 80% and capturing ~74% of fraud cases.",
+    )
+    _add_bullet(
+        doc,
+        "2. Block or rate-limit €0.00 card-testing & exact duplicates: ",
+        "Require 3DS verification or strict velocity limits whenever a card sends repeated €0.00 checks or identical duplicate payloads within seconds.",
+    )
+    _add_bullet(
+        doc,
+        "3. Tighten overnight rules (00:00–05:59) for > €250 tickets: ",
+        "Apply lower review thresholds during night hours for transactions above €250, since night hours have 3.5× higher risk and tickets > €250 drive 74% of money lost.",
+    )
+    _add_bullet(
+        doc,
+        "4. Verify live impact with a 15% holdout group: ",
+        f"Before full rollout, keep a random 15% control group for ~14 days ({exp['control_tx_14d']:,} control vs. {exp['treatment_tx_14d']:,} treatment; "
+        f"detects ≥ {exp['mde_80pct_power_bps']:.2f} bps change) to confirm real fraud reduction without hurting genuine customer approvals.",
     )
 
     return _save_safe(doc, REPORTS_DIR / "Credit_Card_Fraud_Executive_Report_EN.docx")
@@ -285,74 +306,110 @@ def build_vietnamese_report(summary: dict, audit: dict) -> Path:
     exp = mod["experiment_sizing_14d_15pct_holdout"]
 
     doc = _init_doc(
-        "Báo Cáo Điều Hành Phân Tích Rủi Ro Gian Lận Thẻ Tín Dụng",
-        "Định Lượng Tổn Thất, Kiểm Định Thống Kê & Tối Ưu Hóa Ngưỡng Cảnh Báo Theo Chi Phí CFO",
-        "Báo Cáo Điều Hành Rủi Ro Gian Lận Thẻ (VI) | Bùi Nhất Phong",
+        "Báo Cáo Phân Tích Gian Lận Thẻ Tín Dụng",
+        "Tóm Tắt Số Liệu, Điểm Rủi Ro Chính & Đề Xuất Hành Động",
+        "Báo Cáo Gian Lận Thẻ Tín Dụng (VI) | Bùi Nhất Phong",
     )
 
-    _add_heading(doc, "1. Tóm Tắt Điều Hành (BLUF)")
+    _add_heading(doc, "1. Tóm Tắt Nhanh")
     _add_callout(
         doc,
-        "Kết Luận Trọng Tâm — Triển Khai Mô Hình Chấm Điểm Theo Chi Phí Tại Ngưỡng τ* = 0.95",
+        "Kết Quả Chính: Chặn 73,6% Vụ Gian Lận Chỉ Với 0,13% Lượng Cảnh Báo",
         (
-            f"Trên tổng số {rec['bronze_rows']:,} giao dịch thanh toán bù trừ (€{rec['gross_volume_eur']:,.2f} tổng giá trị), "
-            f"{rec['fraud_count']} giao dịch gian lận đã gây ra €{rec['fraud_volume_eur']:,.2f} rủi ro tổn thất trực tiếp "
-            f"(tỷ lệ 17.27 bps về số lượng; 23.90 bps về giá trị). Khi huấn luyện trên Ngày 1 và kiểm thử Out-of-Time trên Ngày 2 "
-            f"sau khi loại bỏ trùng lặp, mô hình HistGradientBoosting tại ngưỡng tối ưu τ* = {opt['threshold']:.2f} chỉ phát sinh "
-            f"{opt['alerts']} cảnh báo (0.13% lưu lượng), đạt độ chính xác (Precision) {opt['precision']*100:.1f}%, độ phủ (Recall) "
-            f"{opt['recall']*100:.1f}% và mang lại €{opt['net_savings_eur']:,.2f} Lợi Ích Ròng trong Ngày 2 "
-            f"(bằng {opt['net_savings_eur']/mod['test_fraud_exposure_eur']*100:.1f}% tổng phơi nhiễm Ngày 2) sau khi trừ €{opt['ops_cost_eur']:,.0f} chi phí rà soát và €{opt['friction_cost_eur']:,.0f} chi phí gián đoạn khách hàng."
+            f"Trong {rec['bronze_rows']:,} giao dịch thẻ (tổng giá trị €{rec['gross_volume_eur']:,.2f}), "
+            f"có {rec['fraud_count']} giao dịch gian lận gây thiệt hại €{rec['fraud_volume_eur']:,.2f} "
+            f"(chiếm 0,17% số giao dịch và 0,24% tổng tiền). Khi huấn luyện mô hình trên Ngày 1 và kiểm tra trên Ngày 2 "
+            f"(đã bỏ các dòng trùng lặp), ngưỡng điểm τ* = {opt['threshold']:.2f} chỉ cần kiểm tra {opt['alerts']} giao dịch, "
+            f"bắt đúng {opt['recall']*100:.1f}% số vụ gian lận (độ chính xác {opt['precision']*100:.1f}%), giúp tiết kiệm ròng "
+            f"€{opt['net_savings_eur']:,.2f} sau khi trừ €{opt['ops_cost_eur']:,.0f} chi phí rà soát và €{opt['friction_cost_eur']:,.0f} chi phí làm phiền khách hàng."
         ),
     )
 
     _add_styled_table(
         doc,
-        ["Chỉ Số Điều Hành (KPI)", "Giá Trị Xác Thực", "Ý Nghĩa Tài Chính & Thống Kê"],
+        ["Chỉ Số Chính", "Số Liệu Thực Tế", "Ý Nghĩa Ngắn Gọn"],
         [
-            ["Tổng Giao Dịch (48 giờ)", f"{rec['bronze_rows']:,} GD", f"Luồng sạch không trùng: {rec['deduplicated_rows']:,} GD (gắn cờ 1,081 dòng trùng)"],
-            ["Tổng Giá Trị Giao Dịch", f"€{rec['gross_volume_eur']:,.2f}", f"Trung vị GD hợp lệ €{dist['legit_dedup']['median']:.2f} (IQR €{dist['legit_dedup']['iqr']:.2f})"],
-            ["Phơi Nhiễm Gian Lận", f"€{rec['fraud_volume_eur']:,.2f}", f"{rec['fraud_count']} GD gốc | {rec['deduplicated_frauds']} GD duy nhất | Gini = {dist['fraud_dedup']['gini']:.3f}"],
-            ["Rủi Ro Zero-Auth (€0.00)", f"{prop['zero_amount_vs_nonzero']['zero_rate_bps']:.1f} bps", f"Cao gấp {prop['zero_amount_vs_nonzero']['relative_risk']:.1f}× GD có giá trị (Wilson CI: 93.8–203.3 bps)"],
-            ["Khung Giờ Đêm (00–05)", f"{prop['night_vs_daytime']['night_rate_bps']:.1f} bps", f"Cao gấp {prop['night_vs_daytime']['relative_risk']:.1f}× ban ngày 06–23 (p = 2.64e-35)"],
-            ["Tiết Kiệm Ròng Ngày 2 (ML)", f"€{opt['net_savings_eur']:,.2f}", f"Tại τ*={opt['threshold']:.2f}: chặn €{opt['prevented_eur']:,.2f} ({opt['tp']} TP / {opt['fp']} FP)"],
+            ["Tổng số giao dịch (48 giờ)", f"{rec['bronze_rows']:,} GD", f"{rec['deduplicated_rows']:,} GD không trùng ({rec['exact_duplicates_flagged']:,} dòng trùng lặp)"],
+            ["Tổng số tiền giao dịch", f"€{rec['gross_volume_eur']:,.2f}", f"Mức tiền phổ biến (trung vị) của GD hợp lệ: €{dist['legit_dedup']['median']:.2f}"],
+            ["Tổng tiền bị gian lận", f"€{rec['fraud_volume_eur']:,.2f}", f"{rec['fraud_count']} vụ ({rec['deduplicated_frauds']} vụ duy nhất); 20% vụ lớn nhất chiếm 82,0% tiền mất"],
+            ["Giao dịch thử thẻ €0,00", f"{prop['zero_amount_vs_nonzero']['zero_rate_bps']/100:.2f}%", f"Rủi ro gấp {prop['zero_amount_vs_nonzero']['relative_risk']:.1f}× giao dịch có trả tiền (p = 1.89e-35)"],
+            ["Khung giờ đêm (00:00–05:59)", f"{prop['night_vs_daytime']['night_rate_bps']/100:.2f}%", f"Tỷ lệ gian lận gấp {prop['night_vs_daytime']['relative_risk']:.1f}× ban ngày (p = 2.64e-35)"],
+            ["Tiền tiết kiệm ròng Ngày 2", f"€{opt['net_savings_eur']:,.2f}", f"Tại τ*={opt['threshold']:.2f}: chặn €{opt['prevented_eur']:,.2f} ({opt['tp']} đúng / {opt['fp']} báo nhầm)"],
         ],
     )
 
-    _add_heading(doc, "2. Điểm Nghẽn Rủi Ro & Kiểm Định Thống Kê Nâng Cao")
-    doc.add_paragraph(
-        f"1. Bẫy Trung Bình Trên Dữ Liệu Lệch Phải: Giao dịch gian lận có Trung vị (€{dist['fraud_dedup']['median']:.2f}) thấp hơn "
-        f"giao dịch hợp lệ (€{dist['legit_dedup']['median']:.2f}), nhưng Trung bình lại cao gấp 1.4× (€{dist['fraud_dedup']['mean']:.2f} so với €{dist['legit_dedup']['mean']:.2f}). "
-        f"Nguyên nhân do hành vi phân cực: kẻ gian vừa thử thẻ €0.00 hàng loạt vừa rút tiền giá trị lớn (Top 20% vụ gian lận chiếm tới {dist['fraud_dedup']['top_20pct_share']*100:.1f}% tổng tiền mất)."
+    _add_heading(doc, "2. Gian Lận Tập Trung Ở Đâu?")
+    _add_bullet(
+        doc,
+        "Kẻ gian vừa thử thẻ nhỏ vừa rút khoản lớn: ",
+        f"Một nửa số vụ gian lận có giá trị dưới €{dist['fraud_dedup']['median']:.2f} (thấp hơn mức €{dist['legit_dedup']['median']:.2f} của khách thật), "
+        f"nhưng số tiền gian lận trung bình lại cao tới €{dist['fraud_dedup']['mean']:.2f} vì các giao dịch trên €250 chiếm tới 74,0% tổng tiền bị mất.",
     )
-    doc.add_paragraph(
-        f"2. Thử Thẻ Zero-Auth (€0.00) & Giao Dịch Trùng Lặp: Giao dịch €0.00 có tỷ lệ gian lận {prop['zero_amount_vs_nonzero']['zero_rate_bps']:.1f} bps "
-        f"(gấp {prop['zero_amount_vs_nonzero']['relative_risk']:.1f}× bình thường). Các bản ghi trùng lặp (1,081 dòng) có tỷ lệ gian lận tới {prop['duplicates_vs_unique']['dup_rate_bps']:.1f} bps (gấp {prop['duplicates_vs_unique']['relative_risk']:.1f}×)."
+    _add_bullet(
+        doc,
+        "Giao dịch 0 đồng (€0,00) & gửi lặp lại bất thường: ",
+        f"Các lệnh kiểm tra thẻ €0,00 có tỷ lệ gian lận tới {prop['zero_amount_vs_nonzero']['zero_rate_bps']:.1f} bps "
+        f"(gấp {prop['zero_amount_vs_nonzero']['relative_risk']:.1f}× bình thường). Nhóm {rec['exact_duplicates_flagged']:,} dòng trùng lặp y hệt nhau "
+        f"cũng có tỷ lệ gian lận gấp {prop['duplicates_vs_unique']['relative_risk']:.1f}× giao dịch bình thường.",
     )
-    doc.add_paragraph(
-        f"3. Phân Rã Kitagawa Mix-Shift (Ngày 1 -> Ngày 2): Tỷ lệ gian lận giảm {kit['total_change_bps']:+.2f} bps "
-        f"(từ {kit['agg_period_0_bps']:.2f} xuống {kit['agg_period_1_bps']:.2f} bps), trong đó {kit['pure_rate_effect_bps']:+.2f} bps là Pure Rate Effect "
-        f"và chỉ {kit['mix_shift_effect_bps']:+.2f} bps do Mix-Shift — loại trừ nghịch lý Simpson."
+    _add_bullet(
+        doc,
+        "Ban đêm (00:00–05:59) là khung giờ rủi ro nhất: ",
+        "Chỉ chiếm 8,4% lượng giao dịch nhưng tỷ lệ gian lận cao gấp 3,5 lần ban ngày, đặc biệt tăng vọt quanh 2 giờ sáng (Giờ thứ 2 và Giờ thứ 26).",
+    )
+    _add_bullet(
+        doc,
+        "Tỷ lệ gian lận Ngày 2 giảm thực chất: ",
+        f"Ngày 2 giảm {kit['total_change_bps']:+.2f} bps so với Ngày 1; kiểm tra Kitagawa cho thấy mức giảm đến từ việc tỷ lệ gian lận giảm thật ({kit['pure_rate_effect_bps']:+.2f} bps), không phải do lệch cơ cấu đơn hàng.",
     )
 
-    _add_figure(doc, "fig1_hourly_volume_and_fraud_rate.png", "Hình 1: Lưu lượng giao dịch theo giờ và tỷ lệ gian lận (bps) kèm khoảng tin cậy Wilson 95%.")
-    _add_figure(doc, "fig2_amount_tier_risk_and_exposure.png", "Hình 2: Tỷ lệ gian lận (bps) so với tỷ trọng tổn thất EUR theo phân khúc giá trị.")
-    _add_figure(doc, "fig5_kitagawa_mix_shift_and_pr_curve.png", "Hình 3: Phân rã Kitagawa Mix-Shift và hiệu năng mô hình Out-of-Time trên Ngày 2.")
-    _add_figure(doc, "fig6_cfo_net_savings_optimization.png", "Hình 4: Đường cong tối ưu hóa Lợi Ích Ròng CFO theo ngưỡng quyết định τ.")
+    _add_figure(doc, "fig1_hourly_volume_and_fraud_rate.png", "Hình 1: Lượng giao dịch và tỷ lệ gian lận theo từng giờ (48 giờ).")
+    _add_figure(doc, "fig2_amount_tier_risk_and_exposure.png", "Hình 2: Tỷ lệ gian lận và tỷ trọng tiền bị mất theo mức giá trị giao dịch.")
+    _add_figure(doc, "fig3_ticket_distribution_and_lorenz.png", "Hình 3: Phân bố số tiền giao dịch và mức độ tập trung thiệt hại.")
+    _add_figure(doc, "fig4_pca_forensic_effect_sizes.png", "Hình 4: Top 10 đặc trưng phân biệt rõ nhất giữa giao dịch gian lận và hợp lệ.")
 
-    _add_heading(doc, "3. Lộ Trình Hành Động 90 Ngày & Thiết Kế Thử Nghiệm Nhân Quả")
+    _add_heading(doc, "3. Hiệu Quả Mô Hình & Chi Phí Vận Hành")
     doc.add_paragraph(
-        "Để chứng minh tác động nhân quả thực tế thay vì chỉ dựa trên dữ liệu lịch sử, giai đoạn vận hành sẽ áp dụng nhóm đối chứng "
-        f"ngẫu nhiên 15% trong 14 ngày ({exp['control_tx_14d']:,} giao dịch đối chứng vs {exp['treatment_tx_14d']:,} can thiệp; "
-        f"độ mạnh thống kê 80% phát hiện MDE = {exp['mde_80pct_power_bps']:.2f} bps tại α = 0.05) kèm kiểm tra Sample Ratio Mismatch (SRM p > 0.01)."
+        f"Mô hình được huấn luyện trên Ngày 1 ({mod['train_rows_day1_dedup']:,} GD) và kiểm tra độc lập trên Ngày 2 ({mod['test_rows_day2_dedup']:,} GD, "
+        f"tổng tiền gian lận €{mod['test_fraud_exposure_eur']:,.2f}). Mô hình học có giám sát vượt trội hẳn cách đo khoảng cách bất thường đơn thuần (PR-AUC 0,734 so với 0,093)."
     )
     _add_styled_table(
         doc,
-        ["Giai Đoạn", "Hạng Mục Triển Khai", "Phụ Trách", "KPI Mục Tiêu & Rào Chắn"],
+        ["Mô Hình", "PR-AUC", "ROC-AUC", "Bắt Đúng @ Top 0,1% Cảnh Báo", "Bắt Đúng @ Top 0,5% Cảnh Báo"],
         [
-            ["Ngày 1–15", "Bật lá chắn xác thực 3DS / giới hạn tốc độ cho GD Zero-Auth (€0.00)", "Vận Hành Rủi Ro", "Giảm gian lận Zero-Auth từ 138.3 bps, không giảm tỷ lệ duyệt > 0.5%"],
-            ["Ngày 16–45", "Chạy ngầm HistGradientBoosting (τ*=0.95) + Nhóm đối chứng 15%", "Khoa Học Dữ Liệu", "Đảm bảo SRM p > 0.01 và Precision thực tế >= 80%"],
-            ["Ngày 46–90", "Siết SLA xử lý khung giờ Đêm (00–05) & quản trị ngưỡng SCD Type 2", "Trưởng Bộ Phận Fraud", "Chặn >= 70% giá trị gian lận ban đêm; chi phí phiền hà < €100/ngày"],
+            [
+                m["model"],
+                f"{m['pr_auc']:.4f}",
+                f"{m['roc_auc']:.4f}",
+                f"{m['alert_budgets']['top_0.1pct']['recall']*100:.1f}% (chính xác {m['alert_budgets']['top_0.1pct']['precision']*100:.1f}%)",
+                f"{m['alert_budgets']['top_0.5pct']['recall']*100:.1f}% (chính xác {m['alert_budgets']['top_0.5pct']['precision']*100:.1f}%)",
+            ]
+            for m in mod["models"]
         ],
+    )
+    _add_figure(doc, "fig5_kitagawa_mix_shift_and_pr_curve.png", "Hình 5: So sánh thay đổi Ngày 1–2 và hiệu năng các mô hình trên Ngày 2.")
+    _add_figure(doc, "fig6_cfo_net_savings_optimization.png", "Hình 6: Số tiền tiết kiệm ròng theo ngưỡng cảnh báo τ.")
+
+    _add_heading(doc, "4. Kết Luận & Những Việc Cần Làm")
+    _add_bullet(
+        doc,
+        "1. Áp dụng ngưỡng cảnh báo ML tại τ* = 0,95: ",
+        "Đưa các giao dịch có điểm rủi ro ≥ 0,95 vào bước xác thực bổ sung (OTP/3DS) hoặc rà soát. Mức này chỉ chạm 0,13% giao dịch nhưng bắt được ~74% vụ gian lận với độ chính xác trên 80%.",
+    )
+    _add_bullet(
+        doc,
+        "2. Chặn hoặc yêu cầu xác thực ngay với lệnh €0,00 và giao dịch gửi lặp: ",
+        "Siết giới hạn tần suất (rate-limit) và bắt buộc 3DS khi một thẻ phát sinh liên tiếp lệnh €0,00 hoặc gửi trùng lặp dữ liệu trong thời gian ngắn.",
+    )
+    _add_bullet(
+        doc,
+        "3. Siết kiểm tra vào ban đêm (00:00–05:59) cho giao dịch trên €250: ",
+        "Ưu tiên xử lý nhanh và hạ ngưỡng cảnh báo vào khung giờ đêm đối với các giao dịch > €250, vì ban đêm rủi ro gấp 3,5× và nhóm > €250 chiếm tới 74% tổng tiền thất thoát.",
+    )
+    _add_bullet(
+        doc,
+        "4. Chạy thử nghiệm đối chứng 15% trước khi bật toàn bộ: ",
+        f"Giữ 15% lưu lượng ngẫu nhiên theo luật cũ làm nhóm đối chứng trong ~2 tuần ({exp['control_tx_14d']:,} GD đối chứng) để đo chính xác mức giảm gian lận thực tế mà không làm tụt tỷ lệ thanh toán thành công của khách thật.",
     )
 
     return _save_safe(doc, REPORTS_DIR / "Credit_Card_Fraud_Bao_Cao_Dieu_Hanh_VI.docx")
