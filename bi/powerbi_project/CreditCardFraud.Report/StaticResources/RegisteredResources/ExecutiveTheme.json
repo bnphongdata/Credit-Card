@@ -1,21 +1,43 @@
 {
-  "name": "ExecutiveDashboardMasteryVI",
+  "name": "BentoGlassCalmVI",
   "dataColors": [
-    "#1B365D",
-    "#0072B2",
-    "#D55E00",
-    "#E69F00",
-    "#009E73",
-    "#56B4E9",
-    "#CC79A7",
+    "#2C4059",
+    "#2D767F",
+    "#EA5455",
+    "#EF7B3E",
+    "#49BEB6",
+    "#FFD461",
+    "#4A89AC",
     "#64748B"
   ],
-  "background": "#F1F5F9",
-  "foreground": "#0F172A",
-  "tableAccent": "#1B365D",
-  "good": "#009E73",
-  "neutral": "#E69F00",
-  "bad": "#D55E00",
+  "background": "#EEF2F6",
+  "foreground": "#1E293B",
+  "tableAccent": "#2D767F",
+  "good": "#49BEB6",
+  "neutral": "#EF7B3E",
+  "bad": "#EA5455",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F172A",
+      "fontSize": 11
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E293B",
+      "fontSize": 11
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#64748B",
+      "fontSize": 9.5
+    },
+    "callout": {
+      "fontFace": "DIN",
+      "color": "#0F172A",
+      "fontSize": 23
+    }
+  },
   "visualStyles": {
     "*": {
       "*": {
@@ -26,7 +48,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "transparency": 0
+            "transparency": 8
           }
         ],
         "border": [
@@ -34,10 +56,26 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#E2E8F0"
+                "color": "#FFFFFF"
               }
             },
-            "radius": 8
+            "radius": 16
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            },
+            "preset": "Custom",
+            "position": "Outer",
+            "shadowBlur": 18,
+            "shadowSpread": 0,
+            "shadowDistance": 4,
+            "transparency": 90
           }
         ]
       }

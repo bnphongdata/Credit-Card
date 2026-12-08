@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "BẢNG ĐIỂM RỦI RO CHI TIẾT & RÀO CHẮN MẪU NHỎ (n < 30)",
+                    "value": "Bảng Thống Kê Chi Tiết Theo Mức Tiền & Khung Giờ",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "12pt",
-                      "color": "#FFFFFF"
+                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "color": "#0F172A"
                     }
                   }
                 ]
@@ -31,10 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Tra cứu tự phục vụ theo khung giờ, phân khúc giá trị, khoảng tin cậy Wilson 95% và trạng thái trùng lặp.",
+                    "value": "Tra cứu theo ngày, khung giờ, trạng thái trùng lặp kèm khoảng tin cậy Wilson 95% và cảnh báo mẫu nhỏ.",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#E2E8F0"
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#64748B"
                     }
                   }
                 ]
@@ -60,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -69,7 +71,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "10D"
                 }
               }
             }
@@ -91,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -100,7 +102,73 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }

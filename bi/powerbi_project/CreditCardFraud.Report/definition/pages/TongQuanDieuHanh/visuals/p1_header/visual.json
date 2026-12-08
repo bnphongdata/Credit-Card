@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "RỦI RO GIAN LẬN THẺ TÍN DỤNG | KẾT LUẬN ĐIỀU HÀNH (BLUF)",
+                    "value": "Giám Sát Rủi Ro Gian Lận Thẻ Tín Dụng",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "12pt",
-                      "color": "#FFFFFF"
+                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "color": "#0F172A"
                     }
                   }
                 ]
@@ -31,10 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "284.807 GD (€25,16M) ghi nhận €60.128 phơi nhiễm; Zero-Auth (€0,00) rủi ro gấp 8,7× & ngưỡng ML τ*=0,95 tiết kiệm ròng €13.832.",
+                    "value": "284.807 giao dịch (€25,16M) ghi nhận €60.128 thiệt hại; lệnh €0,00 rủi ro gấp 8,7× và ngưỡng ML τ*=0,95 giúp tiết kiệm ròng €13.832.",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#E2E8F0"
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#64748B"
                     }
                   }
                 ]
@@ -60,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -69,7 +71,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "10D"
                 }
               }
             }
@@ -91,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -100,7 +102,73 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }

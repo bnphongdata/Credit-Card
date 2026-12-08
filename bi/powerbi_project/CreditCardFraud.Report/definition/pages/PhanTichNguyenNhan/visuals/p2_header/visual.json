@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "NGUYÊN NHÂN PCA, PHÂN RÃ KITAGAWA & TỐI ƯU HÓA NGƯỠNG CFO",
+                    "value": "Đặc Trưng Phân Biệt Gian Lận & Tối Ưu Ngưỡng Cảnh Báo",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "12pt",
-                      "color": "#FFFFFF"
+                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "color": "#0F172A"
                     }
                   }
                 ]
@@ -31,10 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Kiểm định Mann-Whitney + BH-FDR (27/30 tín hiệu đạt q < 0,05) & Đánh giá Out-of-Time Ngày 2 không rò rỉ dữ liệu.",
+                    "value": "Kiểm định Mann-Whitney + BH-FDR (27/30 tín hiệu đạt q < 0,05) và kiểm thử độc lập Ngày 2.",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#E2E8F0"
+                      "fontSize": "9.5pt",
+                      "fontFamily": "Segoe UI",
+                      "color": "#64748B"
                     }
                   }
                 ]
@@ -60,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -69,7 +71,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "10D"
                 }
               }
             }
@@ -91,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -100,7 +102,73 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }

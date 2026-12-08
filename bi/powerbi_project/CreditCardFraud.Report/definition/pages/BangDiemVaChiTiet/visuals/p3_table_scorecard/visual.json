@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "dim_amount_tier.tier_label_vi",
-              "nativeQueryRef": "Phân Khúc Giá Trị",
-              "displayName": "Phân Khúc Giá Trị"
+              "nativeQueryRef": "Mức giá trị",
+              "displayName": "Mức giá trị"
             },
             {
               "field": {
@@ -42,8 +42,8 @@
                 }
               },
               "queryRef": "fact_transactions.Tổng Giao Dịch",
-              "nativeQueryRef": "Tổng Giao Dịch",
-              "displayName": "Tổng Giao Dịch"
+              "nativeQueryRef": "Số giao dịch",
+              "displayName": "Số giao dịch"
             },
             {
               "field": {
@@ -57,8 +57,8 @@
                 }
               },
               "queryRef": "fact_transactions.Số Vụ Gian Lận",
-              "nativeQueryRef": "Số Vụ Gian Lận",
-              "displayName": "Số Vụ Gian Lận"
+              "nativeQueryRef": "Số vụ gian lận",
+              "displayName": "Số vụ gian lận"
             },
             {
               "field": {
@@ -72,8 +72,8 @@
                 }
               },
               "queryRef": "fact_transactions.Phơi Nhiễm Gian Lận (EUR)",
-              "nativeQueryRef": "Phơi Nhiễm (EUR)",
-              "displayName": "Phơi Nhiễm (EUR)"
+              "nativeQueryRef": "Tiền bị gian lận (EUR)",
+              "displayName": "Tiền bị gian lận (EUR)"
             },
             {
               "field": {
@@ -87,8 +87,8 @@
                 }
               },
               "queryRef": "fact_transactions.Tỷ Trọng Phơi Nhiễm %",
-              "nativeQueryRef": "% Tổn Thất",
-              "displayName": "% Tổn Thất"
+              "nativeQueryRef": "% Tổng thiệt hại",
+              "displayName": "% Tổng thiệt hại"
             },
             {
               "field": {
@@ -102,8 +102,8 @@
                 }
               },
               "queryRef": "fact_transactions.Tỷ Lệ Gian Lận (bps)",
-              "nativeQueryRef": "Tỷ Lệ (bps)",
-              "displayName": "Tỷ Lệ (bps)"
+              "nativeQueryRef": "Tỷ lệ (bps)",
+              "displayName": "Tỷ lệ (bps)"
             },
             {
               "field": {
@@ -147,8 +147,8 @@
                 }
               },
               "queryRef": "fact_transactions.Chênh Lệch So Với Nền (bps)",
-              "nativeQueryRef": "Δ So Với Nền",
-              "displayName": "Δ So Với Nền"
+              "nativeQueryRef": "Δ So với nền",
+              "displayName": "Δ So với nền"
             },
             {
               "field": {
@@ -162,12 +162,119 @@
                 }
               },
               "queryRef": "fact_transactions.Cảnh Báo Mẫu Nhỏ",
-              "nativeQueryRef": "Độ Tin Cậy Mẫu",
-              "displayName": "Độ Tin Cậy Mẫu"
+              "nativeQueryRef": "Độ tin cậy mẫu",
+              "displayName": "Độ tin cậy mẫu"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E293B'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E293B'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -183,7 +290,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bảng Điểm Thống Kê Rủi Ro Theo Phân Khúc Giá Trị (Kèm Wilson 95% CI & Rào Chắn Mẫu Nhỏ)'"
+                  "Value": "'Bảng tổng hợp rủi ro theo mức tiền (kèm Wilson 95% CI và độ tin cậy mẫu)'"
                 }
               }
             },
@@ -192,7 +299,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B365D'"
+                      "Value": "'#0F172A'"
                     }
                   }
                 }
@@ -205,10 +312,10 @@
                 }
               }
             },
-            "bold": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
@@ -239,7 +346,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "8D"
                 }
               }
             }
@@ -261,7 +368,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -270,7 +377,73 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }
@@ -290,7 +463,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tác giả: Bùi Nhất Phong (bnphongdata) | Quy tắc 4 luật ngữ nghĩa DAX: DIVIDE an toàn & Single-Direction Star Schema'"
+                  "Value": "'Tác giả: Bùi Nhất Phong (bnphongdata) | Midnight Slate & Soft Coral Bento Theme'"
                 }
               }
             },
@@ -309,6 +482,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }

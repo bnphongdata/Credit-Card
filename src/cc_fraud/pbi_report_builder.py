@@ -1,6 +1,7 @@
-"""Build Vietnamese 3-Page Martini-Glass Power BI (.pbip + PBIR 2.0.0 + Theme) Report.
+"""Build Vietnamese 3-Page Bento-Glassmorphism Power BI (.pbip + PBIR 2.0.0) Report.
 
 Author: Bùi Nhất Phong (bnphongdata)
+Design System: Midnight Slate & Soft Coral + Bento 16px Rounding + Glassmorphism + Diffused Shadows
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ TMDL_TABLES_DIR = SM_DIR / "definition" / "tables"
 REPORT_DIR = PBI_ROOT / "CreditCardFraud.Report"
 DEF_DIR = REPORT_DIR / "definition"
 PAGES_DIR = DEF_DIR / "pages"
-THEME_DIR = REPORT_DIR / "StaticResources" / "RegisteredResources"
+RES_DIR = REPORT_DIR / "StaticResources" / "RegisteredResources"
 
 SCHEMA_PBIP = "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json"
 SCHEMA_PBISM = "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json"
@@ -26,6 +27,16 @@ SCHEMA_REPORT = "https://developer.microsoft.com/json-schemas/fabric/item/report
 SCHEMA_PAGES = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json"
 SCHEMA_PAGE = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json"
 SCHEMA_VISUAL = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json"
+
+# Midnight Slate & Soft Coral Palette (Calm, Eye-Friendly)
+SLATE_NAVY = "#2C4059"
+OCEAN_TEAL = "#2D767F"
+SOFT_CORAL = "#EA5455"
+WARM_APRICOT = "#EF7B3E"
+MINT_TEAL = "#49BEB6"
+STEEL_BLUE = "#4A89AC"
+TEXT_INK = "#0F172A"
+TEXT_MUTED = "#64748B"
 
 
 def _write_json(path: Path, data: dict) -> None:
@@ -52,16 +63,24 @@ def _proj(field: dict, query_ref: str, display_name: str | None = None) -> dict:
     return out
 
 
-def _container_style(title: str, subtitle: str | None = None, bg_hex: str = "#FFFFFF") -> dict:
+def _bento_container(
+    title: str,
+    subtitle: str | None = None,
+    bg_hex: str = "#FFFFFF",
+    bg_transparency: int = 8,
+    border_hex: str = "#FFFFFF",
+    title_hex: str = TEXT_INK,
+    subtitle_hex: str = TEXT_MUTED,
+) -> dict:
     objs: dict = {
         "title": [
             {
                 "properties": {
                     "show": _lit("true"),
                     "text": _lit(f"'{title}'"),
-                    "fontColor": {"solid": {"color": _lit("'#1B365D'")}},
+                    "fontColor": {"solid": {"color": _lit(f"'{title_hex}'")}},
                     "fontSize": _lit("11D"),
-                    "bold": _lit("true"),
+                    "fontFamily": _lit("'Segoe UI Semibold'"),
                 }
             }
         ],
@@ -70,7 +89,7 @@ def _container_style(title: str, subtitle: str | None = None, bg_hex: str = "#FF
                 "properties": {
                     "show": _lit("true"),
                     "color": {"solid": {"color": _lit(f"'{bg_hex}'")}},
-                    "transparency": _lit("0D"),
+                    "transparency": _lit(f"{bg_transparency}D"),
                 }
             }
         ],
@@ -78,8 +97,22 @@ def _container_style(title: str, subtitle: str | None = None, bg_hex: str = "#FF
             {
                 "properties": {
                     "show": _lit("true"),
-                    "color": {"solid": {"color": _lit("'#E2E8F0'")}},
-                    "radius": _lit("8D"),
+                    "color": {"solid": {"color": _lit(f"'{border_hex}'")}},
+                    "radius": _lit("16D"),
+                }
+            }
+        ],
+        "dropShadow": [
+            {
+                "properties": {
+                    "show": _lit("true"),
+                    "color": {"solid": {"color": _lit("'#0F172A'")}},
+                    "position": _lit("'Outer'"),
+                    "preset": _lit("'Custom'"),
+                    "shadowBlur": _lit("18D"),
+                    "shadowSpread": _lit("0D"),
+                    "shadowDistance": _lit("4D"),
+                    "transparency": _lit("90D"),
                 }
             }
         ],
@@ -90,8 +123,9 @@ def _container_style(title: str, subtitle: str | None = None, bg_hex: str = "#FF
                 "properties": {
                     "show": _lit("true"),
                     "text": _lit(f"'{subtitle}'"),
-                    "fontColor": {"solid": {"color": _lit("'#64748B'")}},
+                    "fontColor": {"solid": {"color": _lit(f"'{subtitle_hex}'")}},
                     "fontSize": _lit("9D"),
+                    "fontFamily": _lit("'Segoe UI'"),
                 }
             }
         ]
@@ -118,8 +152,9 @@ def _make_textbox(
                                             "value": headline,
                                             "textStyle": {
                                                 "fontWeight": "bold",
-                                                "fontSize": "12pt",
-                                                "color": "#FFFFFF",
+                                                "fontSize": "13pt",
+                                                "fontFamily": "Segoe UI Semibold",
+                                                "color": "#0F172A",
                                             },
                                         }
                                     ]
@@ -129,8 +164,9 @@ def _make_textbox(
                                         {
                                             "value": subline,
                                             "textStyle": {
-                                                "fontSize": "9pt",
-                                                "color": "#E2E8F0",
+                                                "fontSize": "9.5pt",
+                                                "fontFamily": "Segoe UI",
+                                                "color": "#64748B",
                                             },
                                         }
                                     ]
@@ -145,8 +181,8 @@ def _make_textbox(
                     {
                         "properties": {
                             "show": _lit("true"),
-                            "color": {"solid": {"color": _lit("'#1B365D'")}},
-                            "transparency": _lit("0D"),
+                            "color": {"solid": {"color": _lit("'#FFFFFF'")}},
+                            "transparency": _lit("10D"),
                         }
                     }
                 ],
@@ -154,8 +190,22 @@ def _make_textbox(
                     {
                         "properties": {
                             "show": _lit("true"),
-                            "color": {"solid": {"color": _lit("'#1B365D'")}},
-                            "radius": _lit("8D"),
+                            "color": {"solid": {"color": _lit("'#FFFFFF'")}},
+                            "radius": _lit("16D"),
+                        }
+                    }
+                ],
+                "dropShadow": [
+                    {
+                        "properties": {
+                            "show": _lit("true"),
+                            "color": {"solid": {"color": _lit("'#0F172A'")}},
+                            "position": _lit("'Outer'"),
+                            "preset": _lit("'Custom'"),
+                            "shadowBlur": _lit("18D"),
+                            "shadowSpread": _lit("0D"),
+                            "shadowDistance": _lit("4D"),
+                            "transparency": _lit("90D"),
                         }
                     }
                 ],
@@ -181,8 +231,16 @@ def _make_slicer(
             "objects": {
                 "data": [{"properties": {"mode": _lit("'Dropdown'")}}],
                 "header": [{"properties": {"show": _lit("false")}}],
+                "items": [
+                    {
+                        "properties": {
+                            "fontColor": {"solid": {"color": _lit("'#1E293B'")}},
+                            "fontFamily": _lit("'Segoe UI'"),
+                        }
+                    }
+                ],
             },
-            "visualContainerObjects": _container_style(title),
+            "visualContainerObjects": _bento_container(title, bg_transparency=10),
         },
     }
 
@@ -198,8 +256,16 @@ def _make_card(
     msr: str,
     title: str,
     subtitle: str,
-    accent_hex: str = "#1B365D",
+    is_hero: bool = False,
+    accent_hex: str = SLATE_NAVY,
 ) -> dict:
+    bg_hex = OCEAN_TEAL if is_hero else "#FFFFFF"
+    bg_trans = 0 if is_hero else 8
+    border_hex = OCEAN_TEAL if is_hero else "#FFFFFF"
+    title_hex = "#E2E8F0" if is_hero else TEXT_MUTED
+    sub_hex = "#CCFBF1" if is_hero else TEXT_MUTED
+    val_hex = "#FFFFFF" if is_hero else accent_hex
+
     return {
         "$schema": SCHEMA_VISUAL,
         "name": vid,
@@ -215,14 +281,23 @@ def _make_card(
                 "labels": [
                     {
                         "properties": {
-                            "color": {"solid": {"color": _lit(f"'{accent_hex}'")}},
-                            "fontSize": _lit("22D"),
+                            "color": {"solid": {"color": _lit(f"'{val_hex}'")}},
+                            "fontSize": _lit("23D"),
+                            "fontFamily": _lit("'DIN'"),
                         }
                     }
                 ],
                 "categoryLabels": [{"properties": {"show": _lit("false")}}],
             },
-            "visualContainerObjects": _container_style(title, subtitle),
+            "visualContainerObjects": _bento_container(
+                title,
+                subtitle,
+                bg_hex=bg_hex,
+                bg_transparency=bg_trans,
+                border_hex=border_hex,
+                title_hex=title_hex,
+                subtitle_hex=sub_hex,
+            ),
         },
     }
 
@@ -241,8 +316,47 @@ def _make_chart(
     y_msr: str,
     title: str,
     subtitle: str,
-    bar_hex: str = "#0072B2",
+    bar_hex: str = STEEL_BLUE,
+    y_display_name: str | None = None,
 ) -> dict:
+    axis_color = _lit("'#64748B'")
+    grid_color = _lit("'#E2E8F0'")
+    objs: dict = {
+        "dataPoint": [
+            {"properties": {"fill": {"solid": {"color": _lit(f"'{bar_hex}'")}}}}
+        ],
+        "labels": [
+            {
+                "properties": {
+                    "show": _lit("true"),
+                    "color": {"solid": {"color": _lit("'#334155'")}},
+                    "fontSize": _lit("9D"),
+                }
+            }
+        ],
+        "legend": [{"properties": {"show": _lit("false")}}],
+        "categoryAxis": [
+            {
+                "properties": {
+                    "showAxisTitle": _lit("false"),
+                    "labelColor": {"solid": {"color": axis_color}},
+                    "gridlineShow": _lit("false"),
+                }
+            }
+        ],
+        "valueAxis": [
+            {
+                "properties": {
+                    "showAxisTitle": _lit("false"),
+                    "labelColor": {"solid": {"color": axis_color}},
+                    "gridlineShow": _lit("true"),
+                    "gridlineColor": {"solid": {"color": grid_color}},
+                    "gridlineStyle": _lit("'dashed'"),
+                }
+            }
+        ],
+    }
+
     return {
         "$schema": SCHEMA_VISUAL,
         "name": vid,
@@ -257,18 +371,14 @@ def _make_chart(
                         ]
                     },
                     "Y": {
-                        "projections": [_proj(_msr_field(y_entity, y_msr), f"{y_entity}.{y_msr}")]
+                        "projections": [
+                            _proj(_msr_field(y_entity, y_msr), f"{y_entity}.{y_msr}", y_display_name)
+                        ]
                     },
                 }
             },
-            "objects": {
-                "dataPoint": [
-                    {"properties": {"fill": {"solid": {"color": _lit(f"'{bar_hex}'")}}}}
-                ],
-                "labels": [{"properties": {"show": _lit("true")}}],
-                "legend": [{"properties": {"show": _lit("false")}}],
-            },
-            "visualContainerObjects": _container_style(title, subtitle),
+            "objects": objs,
+            "visualContainerObjects": _bento_container(title, subtitle),
         },
     }
 
@@ -295,13 +405,42 @@ def _make_table(
         "visual": {
             "visualType": "tableEx",
             "query": {"queryState": {"Values": {"projections": projections}}},
-            "visualContainerObjects": _container_style(title, subtitle),
+            "objects": {
+                "columnHeaders": [
+                    {
+                        "properties": {
+                            "fontColor": {"solid": {"color": _lit("'#1E293B'")}},
+                            "backColor": {"solid": {"color": _lit("'#F1F5F9'")}},
+                            "fontFamily": _lit("'Segoe UI Semibold'"),
+                        }
+                    }
+                ],
+                "values": [
+                    {
+                        "properties": {
+                            "fontColorPrimary": {"solid": {"color": _lit("'#1E293B'")}},
+                            "backColorPrimary": {"solid": {"color": _lit("'#FFFFFF'")}},
+                            "backColorSecondary": {"solid": {"color": _lit("'#F8FAFC'")}},
+                        }
+                    }
+                ],
+                "grid": [
+                    {
+                        "properties": {
+                            "gridVertical": _lit("false"),
+                            "gridHorizontal": _lit("true"),
+                            "gridHorizontalColor": {"solid": {"color": _lit("'#E2E8F0'")}},
+                        }
+                    }
+                ],
+            },
+            "visualContainerObjects": _bento_container(title, subtitle),
         },
     }
 
 
 def build_pbi_report() -> list[Path]:
-    """Generate .pbip, .pbism, .pbir, ExecutiveTheme.json, and 3 Vietnamese PBIR pages."""
+    """Generate Bento-Glassmorphism .pbip, .pbism, .pbir, Theme, SVG Mesh & 3 VI pages."""
     written: list[Path] = []
 
     # 1. Top-level .pbip and .pbism
@@ -332,39 +471,57 @@ def build_pbi_report() -> list[Path]:
     )
     written.append(pbir_path)
 
-    # 2. Theme JSON (60-30-10 + Okabe-Ito)
-    theme_path = THEME_DIR / "ExecutiveTheme.json"
+    # 2. Soft Glassmorphism Theme JSON (Midnight Slate & Soft Coral + Bento 16px + Diffused Shadow)
+    theme_path = RES_DIR / "ExecutiveTheme.json"
     _write_json(
         theme_path,
         {
-            "name": "ExecutiveDashboardMasteryVI",
+            "name": "BentoGlassCalmVI",
             "dataColors": [
-                "#1B365D",
-                "#0072B2",
-                "#D55E00",
-                "#E69F00",
-                "#009E73",
-                "#56B4E9",
-                "#CC79A7",
-                "#64748B",
+                SLATE_NAVY,
+                OCEAN_TEAL,
+                SOFT_CORAL,
+                WARM_APRICOT,
+                MINT_TEAL,
+                "#FFD461",
+                STEEL_BLUE,
+                TEXT_MUTED,
             ],
-            "background": "#F1F5F9",
-            "foreground": "#0F172A",
-            "tableAccent": "#1B365D",
-            "good": "#009E73",
-            "neutral": "#E69F00",
-            "bad": "#D55E00",
+            "background": "#EEF2F6",
+            "foreground": "#1E293B",
+            "tableAccent": OCEAN_TEAL,
+            "good": MINT_TEAL,
+            "neutral": WARM_APRICOT,
+            "bad": SOFT_CORAL,
+            "textClasses": {
+                "title": {"fontFace": "Segoe UI Semibold", "color": "#0F172A", "fontSize": 11},
+                "header": {"fontFace": "Segoe UI Semibold", "color": "#1E293B", "fontSize": 11},
+                "label": {"fontFace": "Segoe UI", "color": "#64748B", "fontSize": 9.5},
+                "callout": {"fontFace": "DIN", "color": "#0F172A", "fontSize": 23},
+            },
             "visualStyles": {
                 "*": {
                     "*": {
                         "background": [
-                            {"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}
+                            {"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 8}
                         ],
                         "border": [
                             {
                                 "show": True,
-                                "color": {"solid": {"color": "#E2E8F0"}},
-                                "radius": 8,
+                                "color": {"solid": {"color": "#FFFFFF"}},
+                                "radius": 16,
+                            }
+                        ],
+                        "dropShadow": [
+                            {
+                                "show": True,
+                                "color": {"solid": {"color": "#0F172A"}},
+                                "preset": "Custom",
+                                "position": "Outer",
+                                "shadowBlur": 18,
+                                "shadowSpread": 0,
+                                "shadowDistance": 4,
+                                "transparency": 90,
                             }
                         ],
                     }
@@ -374,7 +531,36 @@ def build_pbi_report() -> list[Path]:
     )
     written.append(theme_path)
 
-    # 3. Report metadata
+    # 3. Soft Pastel Gradient Mesh Backdrop SVG (powers translucent glassmorphism cards)
+    RES_DIR.mkdir(parents=True, exist_ok=True)
+    mesh_svg = RES_DIR / "SoftMeshBackdrop.svg"
+    mesh_svg.write_text(
+        """<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="g1" cx="15%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#D8EEFA" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#EEF2F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="88%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="#E0F7F4" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#EEF2F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="65%" cy="88%" r="55%">
+      <stop offset="0%" stop-color="#FDECE8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#EEF2F6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#EEF2F6"/>
+  <rect width="1280" height="720" fill="url(#g1)"/>
+  <rect width="1280" height="720" fill="url(#g2)"/>
+  <rect width="1280" height="720" fill="url(#g3)"/>
+</svg>
+""",
+        encoding="utf-8",
+    )
+    written.append(mesh_svg)
+
+    # 4. Report metadata
     version_path = DEF_DIR / "version.json"
     _write_json(version_path, {"$schema": SCHEMA_VERSION, "version": "2.0.0"})
     written.append(version_path)
@@ -416,7 +602,12 @@ def build_pbi_report() -> list[Path]:
                             "name": "ExecutiveTheme.json",
                             "path": "ExecutiveTheme.json",
                             "type": "CustomTheme",
-                        }
+                        },
+                        {
+                            "name": "SoftMeshBackdrop.svg",
+                            "path": "SoftMeshBackdrop.svg",
+                            "type": "Image",
+                        },
                     ],
                 },
             ],
@@ -441,7 +632,7 @@ def build_pbi_report() -> list[Path]:
     )
     written.append(pages_meta_path)
 
-    # Page definitions
+    # Page definitions with soft gradient mesh background image
     for pid, display_name in page_specs:
         p_path = PAGES_DIR / pid / "page.json"
         _write_json(
@@ -457,8 +648,23 @@ def build_pbi_report() -> list[Path]:
                     "background": [
                         {
                             "properties": {
-                                "color": {"solid": {"color": _lit("'#F1F5F9'")}},
+                                "color": {"solid": {"color": _lit("'#EEF2F6'")}},
                                 "transparency": _lit("0D"),
+                                "image": {
+                                    "image": {
+                                        "name": _lit("'SoftMeshBackdrop.svg'"),
+                                        "url": {
+                                            "expr": {
+                                                "ResourcePackageItem": {
+                                                    "PackageName": "RegisteredResources",
+                                                    "PackageType": 1,
+                                                    "ItemName": "SoftMeshBackdrop.svg",
+                                                }
+                                            }
+                                        },
+                                        "scaling": _lit("'Fill'"),
+                                    }
+                                },
                             }
                         }
                     ]
@@ -467,7 +673,7 @@ def build_pbi_report() -> list[Path]:
         )
         written.append(p_path)
 
-    # ================= PAGE 1: TỔNG QUAN ĐIỀU HÀNH (STEM / BLUF) =================
+    # ================= PAGE 1: TỔNG QUAN ĐIỀU HÀNH =================
     p1_visuals = [
         _make_textbox(
             "p1_header",
@@ -476,12 +682,12 @@ def build_pbi_report() -> list[Path]:
             696,
             64,
             0,
-            "RỦI RO GIAN LẬN THẺ TÍN DỤNG | KẾT LUẬN ĐIỀU HÀNH (BLUF)",
-            "284.807 GD (€25,16M) ghi nhận €60.128 phơi nhiễm; Zero-Auth (€0,00) rủi ro gấp 8,7× & ngưỡng ML τ*=0,95 tiết kiệm ròng €13.832.",
+            "Giám Sát Rủi Ro Gian Lận Thẻ Tín Dụng",
+            "284.807 giao dịch (€25,16M) ghi nhận €60.128 thiệt hại; lệnh €0,00 rủi ro gấp 8,7× và ngưỡng ML τ*=0,95 giúp tiết kiệm ròng €13.832.",
         ),
-        _make_slicer("p1_slicer_day", 728, 16, 168, 64, 1, "dim_date", "day_label_vi", "Ngày Giao Dịch"),
-        _make_slicer("p1_slicer_win", 908, 16, 172, 64, 2, "dim_time_bucket", "time_window_vi", "Khung Giờ"),
-        _make_slicer("p1_slicer_tier", 1092, 16, 172, 64, 3, "dim_amount_tier", "tier_label_vi", "Phân Khúc Tiền"),
+        _make_slicer("p1_slicer_day", 728, 16, 168, 64, 1, "dim_date", "day_label_vi", "Ngày giao dịch"),
+        _make_slicer("p1_slicer_win", 908, 16, 172, 64, 2, "dim_time_bucket", "time_window_vi", "Khung giờ"),
+        _make_slicer("p1_slicer_tier", 1092, 16, 172, 64, 3, "dim_amount_tier", "tier_label_vi", "Mức tiền"),
         _make_card(
             "p1_ban_vol",
             16,
@@ -491,9 +697,10 @@ def build_pbi_report() -> list[Path]:
             4,
             "fact_transactions",
             "Tổng Giá Trị (EUR)",
-            "TỔNG GIÁ TRỊ THANH TOÁN (48H)",
-            "284.807 GD | Trung vị €22,00 (Gini 0,754)",
-            "#1B365D",
+            "Tổng giá trị giao dịch (48h)",
+            "284.807 GD | Trung vị €22,00",
+            is_hero=False,
+            accent_hex=SLATE_NAVY,
         ),
         _make_card(
             "p1_ban_exp",
@@ -504,9 +711,10 @@ def build_pbi_report() -> list[Path]:
             5,
             "fact_transactions",
             "Phơi Nhiễm Gian Lận (EUR)",
-            "PHƠI NHIỄM GIAN LẬN TRỰC TIẾP",
-            "492 vụ | Top 20% vụ chiếm 82,0% tiền mất",
-            "#D55E00",
+            "Tổng tiền bị gian lận",
+            "492 vụ | 20% vụ lớn chiếm 82,0% tiền mất",
+            is_hero=False,
+            accent_hex=SOFT_CORAL,
         ),
         _make_card(
             "p1_ban_rate",
@@ -517,9 +725,10 @@ def build_pbi_report() -> list[Path]:
             6,
             "fact_transactions",
             "Tỷ Lệ Gian Lận (bps)",
-            "TỶ LỆ GIAN LẬN (BPS = 0,01%)",
-            "Zero-Auth 138,3 bps (8,7×) | Đêm 48,2 bps",
-            "#D55E00",
+            "Tỷ lệ gian lận (bps = 0,01%)",
+            "Thử thẻ €0,00: 138,3 bps | Ban đêm: 48,2 bps",
+            is_hero=False,
+            accent_hex=WARM_APRICOT,
         ),
         _make_card(
             "p1_ban_sav",
@@ -530,9 +739,9 @@ def build_pbi_report() -> list[Path]:
             7,
             "mart_cfo_threshold_curve",
             "Lợi Ích Ròng Tối Đa (EUR)",
-            "TIẾT KIỆM RÒNG ML NGÀY 2 (τ*=0,95)",
-            "182 cảnh báo | Prec 81,3% | Rec 73,6%",
-            "#009E73",
+            "Tiết kiệm ròng Ngày 2 (τ* = 0,95)",
+            "182 cảnh báo | Chính xác 81,3% | Bắt 73,6%",
+            is_hero=True,
         ),
         _make_chart(
             "p1_chart_tier_rate",
@@ -546,9 +755,9 @@ def build_pbi_report() -> list[Path]:
             "tier_label_vi",
             "fact_transactions",
             "Tỷ Lệ Gian Lận (bps)",
-            "Zero-Auth (€0,00) Đạt Đỉnh 138,3 bps — Gấp 8,7× GD Có Giá Trị",
-            "Tỷ lệ gian lận (bps) theo phân khúc | Zero-Auth (n=25*) & Giá trị cao (n=9*) cần theo dõi Wilson CI",
-            "#D55E00",
+            "Lệnh thử thẻ €0,00 có tỷ lệ gian lận cao nhất (138,3 bps)",
+            "Cao gấp 8,7× giao dịch có trả tiền | Nhóm €0,00 (n=25) & > €1.000 (n=9) cần xem Wilson CI",
+            bar_hex=SOFT_CORAL,
         ),
         _make_chart(
             "p1_chart_tier_eur",
@@ -562,9 +771,10 @@ def build_pbi_report() -> list[Path]:
             "tier_label_vi",
             "fact_transactions",
             "Phơi Nhiễm Gian Lận (EUR)",
-            "Phân Khúc Lớn & Cao (> €250) Chiếm 74% Phơi Nhiễm EUR",
-            "Tổng giá trị tổn thất gian lận (EUR) tập trung ở nhóm €250–€1.000 và > €1.000",
-            "#0072B2",
+            "Giao dịch trên €250 chiếm tới 74% tổng tiền bị mất",
+            "Tổng tiền gian lận (EUR) tập trung ở nhóm Lớn (€250–€1.000) và Giá trị cao (> €1.000)",
+            bar_hex=STEEL_BLUE,
+            y_display_name="Tiền bị gian lận (EUR)",
         ),
         _make_chart(
             "p1_chart_hourly",
@@ -578,9 +788,9 @@ def build_pbi_report() -> list[Path]:
             "hour_index",
             "fact_transactions",
             "Tỷ Lệ Gian Lận (bps)",
-            "Khung Giờ Đêm (00–05) Rủi Ro Gấp 3,5× Với Đỉnh Tại Giờ 2 (133 bps) & Giờ 26 (205 bps)",
-            "Diễn biến 48 giờ liên tục (0–23: Ngày 1, 24–47: Ngày 2) | Đường nền toàn danh mục = 17,27 bps",
-            "#1B365D",
+            "Khung giờ đêm (00:00–05:59) rủi ro gấp 3,5× ban ngày, đỉnh tại Giờ 2 & Giờ 26",
+            "Diễn biến 48 giờ liên tục (0–23: Ngày 1, 24–47: Ngày 2) | Mức trung bình danh mục = 17,27 bps",
+            bar_hex=OCEAN_TEAL,
         ),
     ]
     for v in p1_visuals:
@@ -597,12 +807,12 @@ def build_pbi_report() -> list[Path]:
             696,
             64,
             0,
-            "NGUYÊN NHÂN PCA, PHÂN RÃ KITAGAWA & TỐI ƯU HÓA NGƯỠNG CFO",
-            "Kiểm định Mann-Whitney + BH-FDR (27/30 tín hiệu đạt q < 0,05) & Đánh giá Out-of-Time Ngày 2 không rò rỉ dữ liệu.",
+            "Đặc Trưng Phân Biệt Gian Lận & Tối Ưu Ngưỡng Cảnh Báo",
+            "Kiểm định Mann-Whitney + BH-FDR (27/30 tín hiệu đạt q < 0,05) và kiểm thử độc lập Ngày 2.",
         ),
-        _make_slicer("p2_slicer_day", 728, 16, 168, 64, 1, "dim_date", "day_label_vi", "Ngày Giao Dịch"),
-        _make_slicer("p2_slicer_tier", 908, 16, 172, 64, 2, "dim_amount_tier", "tier_label_vi", "Phân Khúc Tiền"),
-        _make_slicer("p2_slicer_dup", 1092, 16, 172, 64, 3, "fact_transactions", "dup_status_vi", "Trạng Thái Trùng"),
+        _make_slicer("p2_slicer_day", 728, 16, 168, 64, 1, "dim_date", "day_label_vi", "Ngày giao dịch"),
+        _make_slicer("p2_slicer_tier", 908, 16, 172, 64, 2, "dim_amount_tier", "tier_label_vi", "Mức tiền"),
+        _make_slicer("p2_slicer_dup", 1092, 16, 172, 64, 3, "fact_transactions", "dup_status_vi", "Trạng thái trùng"),
         _make_chart(
             "p2_chart_pca",
             "clusteredBarChart",
@@ -615,9 +825,9 @@ def build_pbi_report() -> list[Path]:
             "feature_name",
             "mart_pca_effect_sizes",
             "Độ Lớn Cliff Delta",
-            "PCA L2 Norm, V14, V4, V12 & V11 Phân Tách Mạnh Nhất (|δ| > 0,80)",
-            "Top 10 tín hiệu theo |Cliff's Delta| sau hiệu chỉnh Benjamini-Hochberg FDR (q < 0,001)",
-            "#0072B2",
+            "PCA L2 Norm, V14, V4, V12 & V11 phân tách rõ nhất (|δ| > 0,80)",
+            "Top 10 biến phân biệt giao dịch gian lận và hợp lệ sau hiệu chỉnh BH-FDR",
+            bar_hex=STEEL_BLUE,
         ),
         _make_chart(
             "p2_chart_kitagawa",
@@ -631,9 +841,9 @@ def build_pbi_report() -> list[Path]:
             "step_label_vi",
             "mart_kitagawa_decomposition",
             "Giá Trị Kitagawa (bps)",
-            "Phân Rã Kitagawa: Giảm -4,45 bps Ngày 2 Do Pure Rate Effect (-4,39 bps)",
-            "Loại trừ nghịch lý Simpson: thay đổi cơ cấu phân khúc chỉ tác động -0,06 bps",
-            "#1B365D",
+            "Ngày 2 giảm -4,45 bps do tỷ lệ gian lận giảm thật (-4,39 bps)",
+            "Phân rã Kitagawa: thay đổi cơ cấu mức tiền chỉ tác động -0,06 bps",
+            bar_hex=SLATE_NAVY,
         ),
         _make_chart(
             "p2_chart_cfo_net",
@@ -647,9 +857,9 @@ def build_pbi_report() -> list[Path]:
             "threshold",
             "mart_cfo_threshold_curve",
             "Lợi Ích Ròng CFO (EUR)",
-            "Ngưỡng Tối Ưu τ* = 0,95 Đạt Đỉnh Tiết Kiệm Ròng €13.832 (Ngày 2)",
-            "Net Savings = Gian lận chặn được - (€5,00 × Cảnh báo) - (€2,50 × Dương tính giả)",
-            "#009E73",
+            "Ngưỡng τ* = 0,95 giúp tiết kiệm ròng cao nhất (€13.832)",
+            "Tiết kiệm ròng = Tiền chặn được - (€5,00 × Cảnh báo) - (€2,50 × Báo nhầm)",
+            bar_hex=OCEAN_TEAL,
         ),
         _make_chart(
             "p2_chart_cfo_prev",
@@ -663,9 +873,9 @@ def build_pbi_report() -> list[Path]:
             "threshold",
             "mart_cfo_threshold_curve",
             "Gian Lận Chặn Được (EUR)",
-            "Giá Trị Gian Lận Chặn Được Theo Ngưỡng τ (Tổng Phơi Nhiễm Ngày 2: €26.122)",
-            "Ngưỡng thấp tăng giá trị chặn nhưng đẩy chi phí rà soát & phiền hà vượt lợi ích ròng",
-            "#D55E00",
+            "Tổng tiền gian lận chặn được theo ngưỡng τ (Ngày 2: €26.122)",
+            "Hạ ngưỡng quá thấp sẽ làm chi phí rà soát và báo nhầm vượt tiền chặn được",
+            bar_hex=SOFT_CORAL,
         ),
     ]
     for v in p2_visuals:
@@ -673,7 +883,7 @@ def build_pbi_report() -> list[Path]:
         _write_json(vp, v)
         written.append(vp)
 
-    # ================= PAGE 3: BẢNG ĐIỂM & CHI TIẾT (THE BOWL) =================
+    # ================= PAGE 3: BẢNG ĐIỂM & CHI TIẾT =================
     p3_visuals = [
         _make_textbox(
             "p3_header",
@@ -682,12 +892,12 @@ def build_pbi_report() -> list[Path]:
             696,
             64,
             0,
-            "BẢNG ĐIỂM RỦI RO CHI TIẾT & RÀO CHẮN MẪU NHỎ (n < 30)",
-            "Tra cứu tự phục vụ theo khung giờ, phân khúc giá trị, khoảng tin cậy Wilson 95% và trạng thái trùng lặp.",
+            "Bảng Thống Kê Chi Tiết Theo Mức Tiền & Khung Giờ",
+            "Tra cứu theo ngày, khung giờ, trạng thái trùng lặp kèm khoảng tin cậy Wilson 95% và cảnh báo mẫu nhỏ.",
         ),
-        _make_slicer("p3_slicer_day", 728, 16, 168, 64, 1, "dim_date", "day_label_vi", "Ngày Giao Dịch"),
-        _make_slicer("p3_slicer_win", 908, 16, 172, 64, 2, "dim_time_bucket", "time_window_vi", "Khung Giờ"),
-        _make_slicer("p3_slicer_dup", 1092, 16, 172, 64, 3, "fact_transactions", "dup_status_vi", "Trạng Thái Trùng"),
+        _make_slicer("p3_slicer_day", 728, 16, 168, 64, 1, "dim_date", "day_label_vi", "Ngày giao dịch"),
+        _make_slicer("p3_slicer_win", 908, 16, 172, 64, 2, "dim_time_bucket", "time_window_vi", "Khung giờ"),
+        _make_slicer("p3_slicer_dup", 1092, 16, 172, 64, 3, "fact_transactions", "dup_status_vi", "Trạng thái trùng"),
         _make_chart(
             "p3_chart_win",
             "clusteredBarChart",
@@ -700,9 +910,9 @@ def build_pbi_report() -> list[Path]:
             "time_window_vi",
             "fact_transactions",
             "Tỷ Lệ Gian Lận (bps)",
-            "Khung Giờ Đêm (00–05) Đạt 48,2 bps — Cao Gấp 3,5× Ban Ngày",
-            "Chi-Square p = 2,64e-35 | Cần SLA cảnh báo ưu tiên cho ca trực đêm",
-            "#D55E00",
+            "Khung giờ đêm (00–05) đạt 48,2 bps — gấp 3,5× ban ngày",
+            "Kiểm định Chi-Square p = 2,64e-35 | Cần siết quy tắc kiểm tra vào ca đêm",
+            bar_hex=SOFT_CORAL,
         ),
         _make_chart(
             "p3_chart_cnt",
@@ -716,9 +926,9 @@ def build_pbi_report() -> list[Path]:
             "tier_label_vi",
             "fact_transactions",
             "Số Vụ Gian Lận",
-            "Số Vụ Gian Lận Tập Trung Ở Nhóm Vi Mô (€0,01–€10) & Trung Bình",
-            "Kiểm tra ngưỡng n >= 30 trước khi xếp hạng tỷ lệ ngoại lệ",
-            "#1B365D",
+            "Số vụ gian lận tập trung ở nhóm Vi mô (€0,01–€10) & Trung bình",
+            "Kiểm tra điều kiện mẫu tối thiểu (n >= 30) khi so sánh tỷ lệ giữa các nhóm",
+            bar_hex=SLATE_NAVY,
         ),
         _make_table(
             "p3_table_scorecard",
@@ -727,19 +937,19 @@ def build_pbi_report() -> list[Path]:
             1248,
             328,
             6,
-            "Bảng Điểm Thống Kê Rủi Ro Theo Phân Khúc Giá Trị (Kèm Wilson 95% CI & Rào Chắn Mẫu Nhỏ)",
-            "Tác giả: Bùi Nhất Phong (bnphongdata) | Quy tắc 4 luật ngữ nghĩa DAX: DIVIDE an toàn & Single-Direction Star Schema",
+            "Bảng tổng hợp rủi ro theo mức tiền (kèm Wilson 95% CI và độ tin cậy mẫu)",
+            "Tác giả: Bùi Nhất Phong (bnphongdata) | Midnight Slate & Soft Coral Bento Theme",
             [
-                ("dim_amount_tier", "tier_label_vi", False, "Phân Khúc Giá Trị"),
-                ("fact_transactions", "Tổng Giao Dịch", True, "Tổng Giao Dịch"),
-                ("fact_transactions", "Số Vụ Gian Lận", True, "Số Vụ Gian Lận"),
-                ("fact_transactions", "Phơi Nhiễm Gian Lận (EUR)", True, "Phơi Nhiễm (EUR)"),
-                ("fact_transactions", "Tỷ Trọng Phơi Nhiễm %", True, "% Tổn Thất"),
-                ("fact_transactions", "Tỷ Lệ Gian Lận (bps)", True, "Tỷ Lệ (bps)"),
+                ("dim_amount_tier", "tier_label_vi", False, "Mức giá trị"),
+                ("fact_transactions", "Tổng Giao Dịch", True, "Số giao dịch"),
+                ("fact_transactions", "Số Vụ Gian Lận", True, "Số vụ gian lận"),
+                ("fact_transactions", "Phơi Nhiễm Gian Lận (EUR)", True, "Tiền bị gian lận (EUR)"),
+                ("fact_transactions", "Tỷ Trọng Phơi Nhiễm %", True, "% Tổng thiệt hại"),
+                ("fact_transactions", "Tỷ Lệ Gian Lận (bps)", True, "Tỷ lệ (bps)"),
                 ("fact_transactions", "Wilson CI Hạ (bps)", True, "Wilson Hạ (bps)"),
                 ("fact_transactions", "Wilson CI Thượng (bps)", True, "Wilson Thượng (bps)"),
-                ("fact_transactions", "Chênh Lệch So Với Nền (bps)", True, "Δ So Với Nền"),
-                ("fact_transactions", "Cảnh Báo Mẫu Nhỏ", True, "Độ Tin Cậy Mẫu"),
+                ("fact_transactions", "Chênh Lệch So Với Nền (bps)", True, "Δ So với nền"),
+                ("fact_transactions", "Cảnh Báo Mẫu Nhỏ", True, "Độ tin cậy mẫu"),
             ],
         ),
     ]
@@ -753,7 +963,6 @@ def build_pbi_report() -> list[Path]:
 
 def validate_pbir_and_tmdl() -> dict:
     """Validate JSON structure, PBIR 2.0.0 schema guardrails, bounds, and TMDL bindings."""
-    # 1. Parse available columns and measures from exported TMDL files
     tmdl_columns: dict[str, set[str]] = {}
     tmdl_measures: dict[str, set[str]] = {}
     for tmdl_file in TMDL_TABLES_DIR.glob("*.tmdl"):
@@ -766,9 +975,8 @@ def validate_pbir_and_tmdl() -> dict:
                 tmdl_columns[tbl].add(m_col.group(1).strip())
             m_msr = re.match(r"^\tmeasure\s+'?([^'=]+?)'?\s*=", line)
             if m_msr:
-                tmdl_measures[tbl].add(m_msr.group(1).strip())
+                tmdl_measures[tbl].add(m_msr.group(1).strip().replace("''", "'"))
 
-    # 2. Validate every JSON file under PBI_ROOT
     checked_json = 0
     checked_visuals = 0
     missing_bindings: list[str] = []
@@ -791,7 +999,6 @@ def validate_pbir_and_tmdl() -> dict:
             if pos.get("x", 0) + pos.get("width", 0) > 1280 or pos.get("y", 0) + pos.get("height", 0) > 720:
                 schema_errors.append(f"Out of 1280x720 bounds in {jf}: {pos}")
 
-            # Verify every Column & Measure binding against TMDL
             qs = data.get("visual", {}).get("query", {}).get("queryState", {})
             for bucket, b_obj in qs.items():
                 for proj in b_obj.get("projections", []):
@@ -821,6 +1028,6 @@ def validate_pbir_and_tmdl() -> dict:
 
 if __name__ == "__main__":
     files = build_pbi_report()
-    print(f"Generated {len(files)} PBIR/PBIP files.")
+    print(f"Generated {len(files)} PBIR/PBIP/Resource files.")
     res = validate_pbir_and_tmdl()
     print(json.dumps(res, indent=2))
