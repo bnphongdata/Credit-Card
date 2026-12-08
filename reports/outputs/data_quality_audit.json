@@ -1,0 +1,53 @@
+{
+  "generated_at_utc": "2026-12-08T12:50:16+00:00",
+  "author": "B\u00f9i Nh\u1ea5t Phong (bnphongdata)",
+  "reconciliation": {
+    "bronze_rows": 284807,
+    "silver_rows": 284807,
+    "gold_fact_rows": 284807,
+    "exact_duplicates_flagged": 1081,
+    "exact_duplicate_frauds_flagged": 19,
+    "deduplicated_rows": 283726,
+    "deduplicated_frauds": 473,
+    "gross_volume_eur": 25162590.01,
+    "fraud_count": 492,
+    "fraud_volume_eur": 60127.97,
+    "null_count_critical": 0
+  },
+  "quality_gates": {
+    "pk_uniqueness": {
+      "dim_time_bucket": {
+        "rows": 49,
+        "distinct_pk": 49,
+        "passed": true
+      },
+      "dim_amount_tier": {
+        "rows": 7,
+        "distinct_pk": 7,
+        "passed": true
+      },
+      "dim_risk_class": {
+        "rows": 3,
+        "distinct_pk": 3,
+        "passed": true
+      },
+      "dim_rule_policy_scd2": {
+        "rows": 2,
+        "distinct_pk": 2,
+        "passed": true
+      },
+      "fact_transactions": {
+        "rows": 284807,
+        "distinct_pk": 284807,
+        "passed": true
+      }
+    },
+    "orphan_foreign_keys": {
+      "time_bucket_sk": 0,
+      "amount_tier_sk": 0,
+      "class_sk": 0
+    },
+    "financial_reconciliation_diff_eur": 0.0,
+    "all_gates_passed": true
+  }
+}

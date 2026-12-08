@@ -1,0 +1,28 @@
+# Python & uv environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Large raw datasets & local Medallion binaries (exceed GitHub 100 MB limit)
+creditcard.csv/
+*.csv
+*.zip
+data/bronze/
+data/silver/
+data/gold/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Secrets & OS / Office lock files
+.env
+.env.*
+~$*
+.DS_Store
+Thumbs.db

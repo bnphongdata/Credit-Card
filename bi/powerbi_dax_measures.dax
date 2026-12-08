@@ -1,0 +1,124 @@
+-- =============================================================================
+-- Credit Card Fraud Risk Warehouse — Power BI Semantic Model (DAX Measures)
+-- Author: Bùi Nhất Phong (bnphongdata)
+--
+-- SEMANTIC MODEL LAWS ENFORCED:
+--   1. Auto Date/Time OFF: Connect fact_transactions[time_bucket_sk] -> dim_time_bucket[time_bucket_sk].
+--   2. Safe Division: Always use DIVIDE(Numerator, Denominator, 0) — never '/'.
+--   3. Strict Star Schema: Single-direction 1-to-Many (dim_* [1] -> [*] fact_transactions).
+--   4. RLS Readiness: Filter by dim_time_bucket[day_label], dim_amount_tier[amount_tier_id], or dim_risk_class[class_label].
+-- =============================================================================
+
+-- 1. Core Volume & Transaction Counts (Full Financial Ledger)
+Total Transactions (Full) =
+COUNTROWS(fact_transactions)
+
+Total Transactions (Deduplicated) =
+CALCULATE(
+    COUNTROWS(fact_transactions),
+    fact_transactions[is_exact_duplicate] = FALSE()
+)
+
+Gross Transaction Volume (EUR) =
+SUM(fact_transactions[amount_eur])
+
+Median Ticket Size (EUR) =
+MEDIAN(fact_transactions[amount_eur])
+
+-- 2. Fraud Loss Exposure & Incidence Rates
+Fraud Transaction Count (Full) =
+CALCULATE(
+    COUNTROWS(fact_transactions),
+    fact_transactions[is_fraud] = 1
+)
+
+Fraud Transaction Count (Deduplicated) =
+CALCULATE(
+    COUNTROWS(fact_transactions),
+    fact_transactions[is_fraud] = 1,
+    fact_transactions[is_exact_duplicate] = FALSE()
+)
+
+Fraud Loss Exposure (EUR) =
+CALCULATE(
+    SUM(fact_transactions[amount_eur]),
+    fact_transactions[is_fraud] = 1
+)
+
+Legitimate Volume (EUR) =
+CALCULATE(
+    SUM(fact_transactions[amount_eur]),
+    fact_transactions[is_fraud] = 0
+)
+
+Fraud Rate (%) =
+DIVIDE([Fraud Transaction Count (Full)], [Total Transactions (Full)], 0)
+
+Fraud Rate (bps) =
+DIVIDE([Fraud Transaction Count (Full)], [Total Transactions (Full)], 0) * 10000
+
+Fraud Rate Deduplicated (bps) =
+DIVIDE([Fraud Transaction Count (Deduplicated)], [Total Transactions (Deduplicated)], 0) * 10000
+
+Fraud Value Share (bps) =
+DIVIDE([Fraud Loss Exposure (EUR)], [Gross Transaction Volume (EUR)], 0) * 10000
+
+Mean Fraud Ticket (EUR) =
+DIVIDE([Fraud Loss Exposure (EUR)], [Fraud Transaction Count (Full)], 0)
+
+-- 3. High-Risk Segment Diagnostics (Zero-Auth & Night Window)
+Zero-Auth Transactions =
+CALCULATE(
+    COUNTROWS(fact_transactions),
+    fact_transactions[is_zero_amount] = TRUE()
+)
+
+Zero-Auth Fraud Rate (bps) =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(fact_transactions),
+        fact_transactions[is_zero_amount] = TRUE(),
+        fact_transactions[is_fraud] = 1
+    ),
+    [Zero-Auth Transactions],
+    0
+) * 10000
+
+Night Window Fraud Rate (bps) =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(fact_transactions),
+        dim_time_bucket[is_night_window] = TRUE(),
+        fact_transactions[is_fraud] = 1
+    ),
+    CALCULATE(
+        COUNTROWS(fact_transactions),
+        dim_time_bucket[is_night_window] = TRUE()
+    ),
+    0
+) * 10000
+
+-- 4. Day-over-Day Comparison & Cumulative Risk Share
+Day 1 Fraud Rate (bps) =
+CALCULATE([Fraud Rate (bps)], dim_time_bucket[day_num] = 1)
+
+Day 2 Fraud Rate (bps) =
+CALCULATE([Fraud Rate (bps)], dim_time_bucket[day_num] = 2)
+
+Fraud Rate Shift Day2 vs Day1 (bps) =
+[Day 2 Fraud Rate (bps)] - [Day 1 Fraud Rate (bps)]
+
+Tier Share of Total Fraud Loss % =
+DIVIDE(
+    [Fraud Loss Exposure (EUR)],
+    CALCULATE([Fraud Loss Exposure (EUR)], ALLSELECTED(dim_amount_tier)),
+    0
+)
+
+-- 5. Dynamic Small-Sample Guardrail Label (n < 30 flag)
+Segment Sample Reliability =
+IF(
+    [Fraud Transaction Count (Full)] < 30,
+    "Low Sample (n < 30) - Check Wilson CI",
+    "Adequate Sample (n >= 30)"
+)
