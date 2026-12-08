@@ -18,7 +18,7 @@ DEF_DIR = REPORT_DIR / "definition"
 PAGES_DIR = DEF_DIR / "pages"
 THEME_DIR = REPORT_DIR / "StaticResources" / "RegisteredResources"
 
-SCHEMA_PBIP = "https://developer.microsoft.com/json-schemas/fabric/item/pbipProperties/1.0.0/schema.json"
+SCHEMA_PBIP = "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json"
 SCHEMA_PBISM = "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json"
 SCHEMA_PBIR = "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json"
 SCHEMA_VERSION = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/versionMetadata/1.0.0/schema.json"
