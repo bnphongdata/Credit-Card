@@ -1,0 +1,39 @@
+/// Phân rã Kitagawa Mix-Shift giữa Ngày 1 và Ngày 2 (đơn vị bps)
+table mart_kitagawa_decomposition
+	lineageTag: b6180a30-132e-4caa-a72d-d27e5d0bd2e7
+
+	/// Giá trị bps tại từng bước phân rã Kitagawa Mix-Shift
+	measure 'Giá Trị Kitagawa (bps)' = SUM(mart_kitagawa_decomposition[bps_value])
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 04. Hiệu Quả Mô Hình ML (CFO)
+		lineageTag: d229f3eb-ad45-41e1-a1d3-15debf81a0a4
+
+	column step_order
+		dataType: int64
+		lineageTag: 964282db-e2f8-4708-9107-f227930d857f
+		summarizeBy: none
+		sourceColumn: step_order
+
+	column step_label_vi
+		dataType: string
+		lineageTag: 5fae9166-853a-4430-9bd9-17ce2f8a2ce2
+		summarizeBy: none
+		sourceColumn: step_label_vi
+
+	column bps_value
+		dataType: double
+		formatString: 0.00
+		lineageTag: d1897f5f-734a-4cc0-b0bb-78576874185d
+		summarizeBy: sum
+		sourceColumn: bps_value
+
+	partition mart_kitagawa_decomposition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\mart_kitagawa_decomposition.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"step_order", Int64.Type}, {"step_label_vi", type text}, {"bps_value", type number}}, "en-US")
+				in
+				    Typed
+

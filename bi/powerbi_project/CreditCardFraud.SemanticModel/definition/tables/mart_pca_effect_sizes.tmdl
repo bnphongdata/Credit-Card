@@ -1,0 +1,66 @@
+/// Top 10 tín hiệu PCA theo chỉ số Cliff's Delta (BH-FDR q < 0.05)
+table mart_pca_effect_sizes
+	lineageTag: df39f0f5-e539-4b07-9ec2-d122db3b7756
+
+	/// Độ lớn hiệu ứng Cliff's Delta tuyệt đối của tín hiệu PCA
+	measure 'Độ Lớn Cliff Delta' = SUM(mart_pca_effect_sizes[abs_cliffs_delta])
+		formatString: 0.0000
+		displayFolder: 04. Hiệu Quả Mô Hình ML (CFO)
+		lineageTag: 456ec2f6-d984-468c-a401-7e29f1dba6ea
+
+	column rank
+		dataType: int64
+		lineageTag: afb20d00-06bd-4806-99d5-ce2cf9ed2294
+		summarizeBy: none
+		sourceColumn: rank
+
+	column feature_name
+		dataType: string
+		lineageTag: 53478cb0-74ad-4174-8d05-e8156dd21c6d
+		summarizeBy: none
+		sourceColumn: feature_name
+
+	column cliffs_delta
+		dataType: double
+		formatString: 0.0000
+		lineageTag: be0f520d-bed1-435e-a987-d03850a41a29
+		summarizeBy: none
+		sourceColumn: cliffs_delta
+
+	column abs_cliffs_delta
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 126f5705-6465-4943-a427-af9923c52ede
+		summarizeBy: sum
+		sourceColumn: abs_cliffs_delta
+
+	column effect_magnitude_vi
+		dataType: string
+		lineageTag: f0cfaaa3-f388-4594-9a3c-9fa163f7ad91
+		summarizeBy: none
+		sourceColumn: effect_magnitude_vi
+
+	column fraud_median
+		dataType: double
+		formatString: 0.000
+		lineageTag: 78efa947-1c4e-4e67-b7cf-efd0dc65ae57
+		summarizeBy: none
+		sourceColumn: fraud_median
+
+	column legit_median
+		dataType: double
+		formatString: 0.000
+		lineageTag: eb9e53ec-3b71-4375-9936-b078e1df4765
+		summarizeBy: none
+		sourceColumn: legit_median
+
+	partition mart_pca_effect_sizes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\mart_pca_effect_sizes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"rank", Int64.Type}, {"feature_name", type text}, {"cliffs_delta", type number}, {"abs_cliffs_delta", type number}, {"effect_magnitude_vi", type text}, {"fraud_median", type number}, {"legit_median", type number}}, "en-US")
+				in
+				    Typed
+

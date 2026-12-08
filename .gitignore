@@ -12,6 +12,7 @@ build/
 # Large raw datasets & local Medallion binaries (exceed GitHub 100 MB limit)
 creditcard.csv/
 *.csv
+!bi/powerbi_project/data/*.csv
 *.zip
 data/bronze/
 data/silver/
@@ -19,6 +20,8 @@ data/gold/
 *.parquet
 *.duckdb
 *.duckdb.wal
+.pbi/
+**/.pbi/
 
 # Secrets & OS / Office lock files
 .env

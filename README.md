@@ -115,6 +115,7 @@ Full documentation: [docs/kpi_framework.md](docs/kpi_framework.md) | [docs/data_
 
 - **Executive Report (English):** [reports/Credit_Card_Fraud_Executive_Report_EN.docx](reports/Credit_Card_Fraud_Executive_Report_EN.docx)
 - **Executive Report (Vietnamese):** [reports/Credit_Card_Fraud_Bao_Cao_Dieu_Hanh_VI.docx](reports/Credit_Card_Fraud_Bao_Cao_Dieu_Hanh_VI.docx)
+- **Power BI Project (`.pbip` + TMDL + 3-Page Vietnamese PBIR):** [bi/powerbi_project/CreditCardFraud.pbip](bi/powerbi_project/CreditCardFraud.pbip)
 - **Power BI Semantic Measures (`DAX`):** [bi/powerbi_dax_measures.dax](bi/powerbi_dax_measures.dax)
 - **Tableau Calculated Fields:** [bi/tableau_calculated_fields.md](bi/tableau_calculated_fields.md)
 - **Interactive Streamlit + Plotly App:** [app/dashboard.py](app/dashboard.py)
@@ -139,6 +140,7 @@ Credit Card/
 ├── app/
 │   └── dashboard.py                      # 3-tab Martini Glass Streamlit + Plotly CFO simulator
 ├── bi/
+│   ├── powerbi_project/                  # Vietnamese 3-page .pbip + TMDL + PBIR + Theme + CSVs
 │   ├── powerbi_dax_measures.dax          # Production DAX measures (4 semantic laws)
 │   └── tableau_calculated_fields.md      # Tableau LOD & Wilson CI formulas
 ├── docs/

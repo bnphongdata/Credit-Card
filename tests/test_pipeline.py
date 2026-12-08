@@ -12,6 +12,7 @@ import duckdb
 import numpy as np
 import pytest
 
+from cc_fraud.pbi_report_builder import validate_pbir_and_tmdl
 from cc_fraud.stats_helpers import (
     benjamini_hochberg_fdr,
     cliffs_delta,
@@ -86,6 +87,7 @@ def test_deliverable_files_present() -> None:
         PROJECT_ROOT / "docs" / "data_dictionary.md",
         PROJECT_ROOT / "bi" / "powerbi_dax_measures.dax",
         PROJECT_ROOT / "bi" / "tableau_calculated_fields.md",
+        PROJECT_ROOT / "bi" / "powerbi_project" / "CreditCardFraud.pbip",
         PROJECT_ROOT / "app" / "dashboard.py",
         PROJECT_ROOT / "reports" / "Credit_Card_Fraud_Executive_Report_EN.docx",
         PROJECT_ROOT / "reports" / "Credit_Card_Fraud_Bao_Cao_Dieu_Hanh_VI.docx",
@@ -117,3 +119,12 @@ def test_gold_duckdb_integrity() -> None:
     assert fr == 492
     assert amt == pytest.approx(25162590.01, abs=1e-2)
     assert orphans == 0
+
+
+def test_pbi_pbir_and_tmdl_bindings() -> None:
+    res = validate_pbir_and_tmdl()
+    assert res["validation_passed"] is True
+    assert res["schema_errors"] == 0
+    assert res["missing_bindings"] == 0
+    assert res["checked_visuals"] == 26
+

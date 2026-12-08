@@ -1,0 +1,320 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p3_table_scorecard",
+  "position": {
+    "x": 16,
+    "y": 376,
+    "z": 6,
+    "height": 328,
+    "width": 1248,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_amount_tier"
+                    }
+                  },
+                  "Property": "tier_label_vi"
+                }
+              },
+              "queryRef": "dim_amount_tier.tier_label_vi",
+              "nativeQueryRef": "Phân Khúc Giá Trị",
+              "displayName": "Phân Khúc Giá Trị"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_transactions"
+                    }
+                  },
+                  "Property": "Tổng Giao Dịch"
+                }
+              },
+              "queryRef": "fact_transactions.Tổng Giao Dịch",
+              "nativeQueryRef": "Tổng Giao Dịch",
+              "displayName": "Tổng Giao Dịch"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_transactions"
+                    }
+                  },
+                  "Property": "Số Vụ Gian Lận"
+                }
+              },
+              "queryRef": "fact_transactions.Số Vụ Gian Lận",
+              "nativeQueryRef": "Số Vụ Gian Lận",
+              "displayName": "Số Vụ Gian Lận"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_transactions"
+                    }
+                  },
+                  "Property": "Phơi Nhiễm Gian Lận (EUR)"
+                }
+              },
+              "queryRef": "fact_transactions.Phơi Nhiễm Gian Lận (EUR)",
+              "nativeQueryRef": "Phơi Nhiễm (EUR)",
+              "displayName": "Phơi Nhiễm (EUR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_transactions"
+                    }
+                  },
+                  "Property": "Tỷ Trọng Phơi Nhiễm %"
+                }
+              },
+              "queryRef": "fact_transactions.Tỷ Trọng Phơi Nhiễm %",
+              "nativeQueryRef": "% Tổn Thất",
+              "displayName": "% Tổn Thất"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_transactions"
+                    }
+                  },
+                  "Property": "Tỷ Lệ Gian Lận (bps)"
+                }
+              },
+              "queryRef": "fact_transactions.Tỷ Lệ Gian Lận (bps)",
+              "nativeQueryRef": "Tỷ Lệ (bps)",
+              "displayName": "Tỷ Lệ (bps)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_transactions"
+                    }
+                  },
+                  "Property": "Wilson CI Hạ (bps)"
+                }
+              },
+              "queryRef": "fact_transactions.Wilson CI Hạ (bps)",
+              "nativeQueryRef": "Wilson Hạ (bps)",
+              "displayName": "Wilson Hạ (bps)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_transactions"
+                    }
+                  },
+                  "Property": "Wilson CI Thượng (bps)"
+                }
+              },
+              "queryRef": "fact_transactions.Wilson CI Thượng (bps)",
+              "nativeQueryRef": "Wilson Thượng (bps)",
+              "displayName": "Wilson Thượng (bps)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_transactions"
+                    }
+                  },
+                  "Property": "Chênh Lệch So Với Nền (bps)"
+                }
+              },
+              "queryRef": "fact_transactions.Chênh Lệch So Với Nền (bps)",
+              "nativeQueryRef": "Δ So Với Nền",
+              "displayName": "Δ So Với Nền"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_transactions"
+                    }
+                  },
+                  "Property": "Cảnh Báo Mẫu Nhỏ"
+                }
+              },
+              "queryRef": "fact_transactions.Cảnh Báo Mẫu Nhỏ",
+              "nativeQueryRef": "Độ Tin Cậy Mẫu",
+              "displayName": "Độ Tin Cậy Mẫu"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bảng Điểm Thống Kê Rủi Ro Theo Phân Khúc Giá Trị (Kèm Wilson 95% CI & Rào Chắn Mẫu Nhỏ)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tác giả: Bùi Nhất Phong (bnphongdata) | Quy tắc 4 luật ngữ nghĩa DAX: DIVIDE an toàn & Single-Direction Star Schema'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#64748B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

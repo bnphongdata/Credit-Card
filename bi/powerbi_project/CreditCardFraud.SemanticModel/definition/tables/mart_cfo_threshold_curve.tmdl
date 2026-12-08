@@ -1,0 +1,112 @@
+/// Đường cong tối ưu hóa Lợi Ích Ròng CFO theo ngưỡng quyết định τ (Ngày 2 Out-of-Time)
+table mart_cfo_threshold_curve
+	lineageTag: 1b75c3b4-163b-43af-b4c3-81d500841ba1
+
+	/// Lợi ích ròng tối ưu của mô hình ML Ngày 2 tại ngưỡng τ* = 0.95 (EUR)
+	measure 'Lợi Ích Ròng Tối Đa (EUR)' = MAX(mart_cfo_threshold_curve[net_savings_eur])
+		formatString: #,##0.00 "€"
+		displayFolder: 04. Hiệu Quả Mô Hình ML (CFO)
+		lineageTag: 88846a91-1bad-41a7-ad59-0ef689331be0
+
+	/// Lợi ích ròng theo ngưỡng quyết định τ trên đường cong CFO
+	measure 'Lợi Ích Ròng CFO (EUR)' = SUM(mart_cfo_threshold_curve[net_savings_eur])
+		formatString: #,##0.00 "€"
+		displayFolder: 04. Hiệu Quả Mô Hình ML (CFO)
+		lineageTag: c6676723-ce3a-4326-af59-2eee299e5a2e
+
+	/// Giá trị gian lận chặn được theo ngưỡng quyết định τ (EUR)
+	measure 'Gian Lận Chặn Được (EUR)' = SUM(mart_cfo_threshold_curve[prevented_eur])
+		formatString: #,##0.00 "€"
+		displayFolder: 04. Hiệu Quả Mô Hình ML (CFO)
+		lineageTag: b0443b94-a8b6-42b6-a276-821881ed67f0
+
+	column threshold
+		dataType: double
+		formatString: 0.00
+		lineageTag: e816ca4b-420c-4771-a60b-7c5c106accc0
+		summarizeBy: none
+		sourceColumn: threshold
+
+	column alerts
+		dataType: int64
+		lineageTag: 7def8f05-6b61-4c4e-bca8-86996383f419
+		summarizeBy: sum
+		sourceColumn: alerts
+
+	column tp
+		dataType: int64
+		lineageTag: 372608fa-6b78-4204-9532-5ab0b85b654d
+		summarizeBy: sum
+		sourceColumn: tp
+
+	column fp
+		dataType: int64
+		lineageTag: 95ccaa00-51d3-4dc9-a851-2371323b2ee7
+		summarizeBy: sum
+		sourceColumn: fp
+
+	column fn
+		dataType: int64
+		lineageTag: d7eefed1-b93a-4784-9101-33f03a0f2eeb
+		summarizeBy: sum
+		sourceColumn: fn
+
+	column precision
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5c813d42-7628-4fb6-9540-e6a290996824
+		summarizeBy: average
+		sourceColumn: precision
+
+	column recall
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ce0eb9b1-4e6d-4e71-bd4a-c633081c7df2
+		summarizeBy: average
+		sourceColumn: recall
+
+	column prevented_eur
+		dataType: double
+		formatString: #,##0.00 "€"
+		lineageTag: d10f877c-47d2-4558-ae10-efe39f867d4e
+		summarizeBy: sum
+		sourceColumn: prevented_eur
+
+	column missed_eur
+		dataType: double
+		formatString: #,##0.00 "€"
+		lineageTag: 98a8452c-86d8-43ae-a3ec-ffa74a73b241
+		summarizeBy: sum
+		sourceColumn: missed_eur
+
+	column ops_cost_eur
+		dataType: double
+		formatString: #,##0.00 "€"
+		lineageTag: b6f7120e-74e0-4525-bf5d-23aca6a9722c
+		summarizeBy: sum
+		sourceColumn: ops_cost_eur
+
+	column friction_cost_eur
+		dataType: double
+		formatString: #,##0.00 "€"
+		lineageTag: 6ae947b4-d2e7-4322-a05d-1e5b80781f5e
+		summarizeBy: sum
+		sourceColumn: friction_cost_eur
+
+	column net_savings_eur
+		dataType: double
+		formatString: #,##0.00 "€"
+		lineageTag: 74ee1bb8-c83c-4269-b77a-f8a2ce696dec
+		summarizeBy: sum
+		sourceColumn: net_savings_eur
+
+	partition mart_cfo_threshold_curve = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\mart_cfo_threshold_curve.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"threshold", type number}, {"alerts", Int64.Type}, {"tp", Int64.Type}, {"fp", Int64.Type}, {"fn", Int64.Type}, {"precision", type number}, {"recall", type number}, {"prevented_eur", type number}, {"missed_eur", type number}, {"ops_cost_eur", type number}, {"friction_cost_eur", type number}, {"net_savings_eur", type number}}, "en-US")
+				in
+				    Typed
+

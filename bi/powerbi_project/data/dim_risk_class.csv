@@ -1,0 +1,4 @@
+class_sk,class_id,class_label_vi,risk_severity
+-1,-1,Không xác định,Unclassified
+0,0,Hợp lệ,Normal Clearing
+1,1,Gian lận xác nhận,Chargeback / Fraud Loss

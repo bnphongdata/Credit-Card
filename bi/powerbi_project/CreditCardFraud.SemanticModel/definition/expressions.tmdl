@@ -1,0 +1,4 @@
+/// Thư mục chứa các file CSV dữ liệu Gold Star Schema (UTF-8, chuẩn en-US)
+expression DataFolder = "D:\Data Analyst\Credit Card\bi\powerbi_project\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9708e4b9-4aa0-42e9-9df4-c3f85ddbaefd
+

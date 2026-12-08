@@ -1,0 +1,11 @@
+rank,feature_name,cliffs_delta,abs_cliffs_delta,effect_magnitude_vi,fraud_median,legit_median
+1,pca_l2_norm,0.8955,0.8955,Mạnh (Large),16.919,4.253
+2,V14,-0.8943,0.8943,Mạnh (Large),-6.591,0.051
+3,V4,0.8725,0.8725,Mạnh (Large),4.1,-0.024
+4,V12,-0.8689,0.8689,Mạnh (Large),-5.437,0.141
+5,V11,0.8296,0.8296,Mạnh (Large),3.526,-0.034
+6,V10,-0.8212,0.8212,Mạnh (Large),-4.466,-0.092
+7,V3,-0.8173,0.8173,Mạnh (Large),-4.875,0.182
+8,V2,0.6996,0.6996,Mạnh (Large),2.617,0.063
+9,V16,-0.6829,0.6829,Mạnh (Large),-3.303,0.068
+10,V9,-0.6826,0.6826,Mạnh (Large),-2.099,-0.051

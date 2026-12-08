@@ -1,0 +1,16 @@
+relationship FK_fact_dim_date
+	fromColumn: fact_transactions.date_sk
+	toColumn: dim_date.date_sk
+
+relationship FK_fact_dim_time_bucket
+	fromColumn: fact_transactions.time_bucket_sk
+	toColumn: dim_time_bucket.time_bucket_sk
+
+relationship FK_fact_dim_amount_tier
+	fromColumn: fact_transactions.amount_tier_sk
+	toColumn: dim_amount_tier.amount_tier_sk
+
+relationship FK_fact_dim_risk_class
+	fromColumn: fact_transactions.class_sk
+	toColumn: dim_risk_class.class_sk
+

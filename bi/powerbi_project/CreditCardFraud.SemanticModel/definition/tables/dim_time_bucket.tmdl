@@ -1,0 +1,64 @@
+/// Bảng chiều 48 khung giờ thanh toán (kèm sk=-1)
+table dim_time_bucket
+	lineageTag: f5c1cb41-6ece-4fec-83fc-1cdc21d78362
+
+	column time_bucket_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 42384996-1fb1-4b9f-b558-c59019d968a4
+		summarizeBy: none
+		sourceColumn: time_bucket_sk
+
+	column hour_index
+		dataType: int64
+		lineageTag: 12575039-dc74-48b1-89df-fc03d7d4b596
+		summarizeBy: none
+		sourceColumn: hour_index
+
+	column day_num
+		dataType: int64
+		lineageTag: 28b94777-3576-47a0-8f5d-de094c0a083d
+		summarizeBy: none
+		sourceColumn: day_num
+
+	column day_label_vi
+		dataType: string
+		lineageTag: fc73be22-60c6-4958-bf9d-067bd241ee14
+		summarizeBy: none
+		sourceColumn: day_label_vi
+
+	column hour_of_day
+		dataType: int64
+		lineageTag: f37533f1-0253-41c5-8df7-6b7ea9a74e21
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+	column time_window_vi
+		dataType: string
+		lineageTag: d759bb2a-3f5c-4dcf-a64e-4b81052e248c
+		summarizeBy: none
+		sourceColumn: time_window_vi
+
+	column is_night_window
+		dataType: boolean
+		lineageTag: 2d2a41ca-2f95-4f62-ad71-45986f178293
+		summarizeBy: none
+		sourceColumn: is_night_window
+
+	column is_partial_hour
+		dataType: boolean
+		lineageTag: 578138f3-3f5a-4412-9694-b13a21efe683
+		summarizeBy: none
+		sourceColumn: is_partial_hour
+
+	partition dim_time_bucket = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_time_bucket.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"time_bucket_sk", Int64.Type}, {"hour_index", Int64.Type}, {"day_num", Int64.Type}, {"day_label_vi", type text}, {"hour_of_day", Int64.Type}, {"time_window_vi", type text}, {"is_night_window", type logical}, {"is_partial_hour", type logical}}, "en-US")
+				in
+				    Typed
+

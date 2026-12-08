@@ -1,0 +1,40 @@
+/// Bảng chiều phân loại rủi ro gian lận (kèm sk=-1)
+table dim_risk_class
+	lineageTag: 3c82f393-986f-4ae1-ac40-0bb34d64d526
+
+	column class_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 7347206c-35aa-4716-add4-ca628b781a5b
+		summarizeBy: none
+		sourceColumn: class_sk
+
+	column class_id
+		dataType: int64
+		lineageTag: d56dfcff-ce89-4980-b273-4c50c1c6b58c
+		summarizeBy: none
+		sourceColumn: class_id
+
+	column class_label_vi
+		dataType: string
+		lineageTag: e81d2cd3-4ce0-4555-8a56-7dc9da0c35b6
+		summarizeBy: none
+		sourceColumn: class_label_vi
+
+	column risk_severity
+		dataType: string
+		lineageTag: a464c5c6-135b-4485-9e37-7e1db634df0d
+		summarizeBy: none
+		sourceColumn: risk_severity
+
+	partition dim_risk_class = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_risk_class.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"class_sk", Int64.Type}, {"class_id", Int64.Type}, {"class_label_vi", type text}, {"risk_severity", type text}}, "en-US")
+				in
+				    Typed
+

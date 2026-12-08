@@ -1,0 +1,52 @@
+/// Bảng chiều phân khúc giá trị giao dịch (kèm sk=-1)
+table dim_amount_tier
+	lineageTag: 4c09d5fb-0725-4b77-bb8f-cbe798e4e203
+
+	column amount_tier_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 88128064-c00f-4ae6-896e-7b8d1cdbbb99
+		summarizeBy: none
+		sourceColumn: amount_tier_sk
+
+	column amount_tier_id
+		dataType: string
+		lineageTag: e6a8927b-f5f8-4990-81a0-98035a456a1d
+		summarizeBy: none
+		sourceColumn: amount_tier_id
+
+	column tier_label_vi
+		dataType: string
+		lineageTag: 59a97533-78ba-4d9c-8edc-0701b58960bd
+		summarizeBy: none
+		sourceColumn: tier_label_vi
+
+	column min_eur
+		dataType: double
+		lineageTag: 3d720062-55be-4448-afeb-eec46f6f170e
+		summarizeBy: none
+		sourceColumn: min_eur
+
+	column max_eur
+		dataType: double
+		lineageTag: 55a2a3a5-9acd-42fa-9ffc-1fb9a2a543e2
+		summarizeBy: none
+		sourceColumn: max_eur
+
+	column sort_order
+		dataType: int64
+		lineageTag: c6112955-9d7f-4563-8305-523357ea1e3e
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition dim_amount_tier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_amount_tier.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"amount_tier_sk", Int64.Type}, {"amount_tier_id", type text}, {"tier_label_vi", type text}, {"min_eur", type number}, {"max_eur", type number}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+

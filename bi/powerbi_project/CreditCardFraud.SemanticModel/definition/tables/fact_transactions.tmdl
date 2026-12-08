@@ -1,0 +1,188 @@
+/// Bảng sự kiện giao dịch thẻ tín dụng (1 dòng = 1 giao dịch)
+table fact_transactions
+	lineageTag: 563edbca-9994-452a-b8ae-3b29a7d3e99e
+
+	/// Tổng số lượng giao dịch trong sổ cái 48 giờ
+	measure 'Tổng Giao Dịch' = COUNTROWS(fact_transactions)
+		formatString: #,##0
+		displayFolder: 01. Quy Mô & Lưu Lượng
+		lineageTag: 5fcded07-10d4-4b4a-af9a-35b072270ed3
+
+	/// Số giao dịch duy nhất sau khi loại bỏ 1.081 bản ghi trùng lặp tuyệt đối
+	measure 'Giao Dịch Duy Nhất' = CALCULATE(COUNTROWS(fact_transactions), fact_transactions[is_exact_duplicate] = FALSE())
+		formatString: #,##0
+		displayFolder: 01. Quy Mô & Lưu Lượng
+		lineageTag: 68bc2559-0b0a-4f57-9102-b2ed637b5947
+
+	/// Tổng giá trị thanh toán bù trừ (EUR)
+	measure 'Tổng Giá Trị (EUR)' = SUM(fact_transactions[amount_eur])
+		formatString: #,##0.00 "€"
+		displayFolder: 01. Quy Mô & Lưu Lượng
+		lineageTag: d70c5fcf-ff25-4bac-a3f0-b4c9e080ba37
+
+	/// Giá trị trung vị giao dịch (EUR)
+	measure 'Trung Vị Giao Dịch (EUR)' = MEDIAN(fact_transactions[amount_eur])
+		formatString: #,##0.00 "€"
+		displayFolder: 01. Quy Mô & Lưu Lượng
+		lineageTag: 44d0e9fa-1a13-4d76-a8dc-d9bbca392331
+
+	/// Số vụ gian lận xác nhận (Class = 1)
+	measure 'Số Vụ Gian Lận' = CALCULATE(COUNTROWS(fact_transactions), fact_transactions[is_fraud] = 1)
+		formatString: #,##0
+		displayFolder: 02. Rủi Ro & Phơi Nhiễm
+		lineageTag: 0e62f47d-bcd9-43a4-85fc-1adeb97a73d8
+
+	/// Tổng giá trị phơi nhiễm gian lận (EUR)
+	measure 'Phơi Nhiễm Gian Lận (EUR)' = CALCULATE(SUM(fact_transactions[amount_eur]), fact_transactions[is_fraud] = 1)
+		formatString: #,##0.00 "€"
+		displayFolder: 02. Rủi Ro & Phơi Nhiễm
+		lineageTag: 27f5845c-8ac3-47ca-bb36-82597416b609
+
+	/// Tỷ lệ gian lận tính theo bps (1 bps = 0.01%)
+	measure 'Tỷ Lệ Gian Lận (bps)' = DIVIDE([Số Vụ Gian Lận], [Tổng Giao Dịch], 0) * 10000
+		formatString: 0.00
+		displayFolder: 02. Rủi Ro & Phơi Nhiễm
+		lineageTag: a2a87b0f-5125-4e81-bbc2-f359c916fa27
+
+	/// Tỷ trọng giá trị gian lận trên tổng giá trị giao dịch (bps)
+	measure 'Tỷ Trọng Giá Trị Gian Lận (bps)' = DIVIDE([Phơi Nhiễm Gian Lận (EUR)], [Tổng Giá Trị (EUR)], 0) * 10000
+		formatString: 0.00
+		displayFolder: 02. Rủi Ro & Phơi Nhiễm
+		lineageTag: 6cbdfd06-b7d3-42f7-8e7b-1b10c79a8767
+
+	/// Tỷ trọng đóng góp của phân khúc vào tổng phơi nhiễm gian lận toàn danh mục
+	measure 'Tỷ Trọng Phơi Nhiễm %' = DIVIDE([Phơi Nhiễm Gian Lận (EUR)], CALCULATE([Phơi Nhiễm Gian Lận (EUR)], ALLSELECTED(dim_amount_tier)), 0)
+		formatString: 0.0%
+		displayFolder: 02. Rủi Ro & Phơi Nhiễm
+		lineageTag: 4eba08c7-b7b2-4c7b-9957-d2adc64dc978
+
+	/// Chênh lệch tỷ lệ gian lận (bps) so với mức cơ sở toàn danh mục (17.27 bps)
+	measure 'Chênh Lệch So Với Nền (bps)' =
+			VAR BaselineBps = DIVIDE(CALCULATE([Số Vụ Gian Lận], ALL(fact_transactions)), CALCULATE([Tổng Giao Dịch], ALL(fact_transactions)), 0) * 10000
+			RETURN [Tỷ Lệ Gian Lận (bps)] - BaselineBps
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 03. Kiểm Định & Ngưỡng Tin Cậy
+		lineageTag: a490f4db-c415-4710-b5d5-ba6af08d21cd
+
+	/// Cận dưới khoảng tin cậy Wilson 95% cho tỷ lệ gian lận (bps)
+	measure 'Wilson CI Hạ (bps)' =
+			VAR N = [Tổng Giao Dịch]
+			VAR K = [Số Vụ Gian Lận]
+			VAR P = DIVIDE(K, N, 0)
+			VAR Z = 1.96
+			VAR Denom = 1 + DIVIDE(Z * Z, N, 0)
+			VAR Center = P + DIVIDE(Z * Z, 2 * N, 0)
+			VAR Margin = Z * SQRT(DIVIDE(P * (1 - P) + DIVIDE(Z * Z, 4 * N, 0), N, 0))
+			RETURN MAX(0, DIVIDE(Center - Margin, Denom, 0)) * 10000
+		formatString: 0.00
+		displayFolder: 03. Kiểm Định & Ngưỡng Tin Cậy
+		lineageTag: 348a06bc-3848-4530-9fa0-e7259945d9a6
+
+	/// Cận trên khoảng tin cậy Wilson 95% cho tỷ lệ gian lận (bps)
+	measure 'Wilson CI Thượng (bps)' =
+			VAR N = [Tổng Giao Dịch]
+			VAR K = [Số Vụ Gian Lận]
+			VAR P = DIVIDE(K, N, 0)
+			VAR Z = 1.96
+			VAR Denom = 1 + DIVIDE(Z * Z, N, 0)
+			VAR Center = P + DIVIDE(Z * Z, 2 * N, 0)
+			VAR Margin = Z * SQRT(DIVIDE(P * (1 - P) + DIVIDE(Z * Z, 4 * N, 0), N, 0))
+			RETURN MIN(1, DIVIDE(Center + Margin, Denom, 0)) * 10000
+		formatString: 0.00
+		displayFolder: 03. Kiểm Định & Ngưỡng Tin Cậy
+		lineageTag: 014f31ea-aa24-4a03-95b2-1b984ac69891
+
+	/// Rào chắn thống kê cho nhóm có số vụ gian lận nhỏ hơn 30
+	measure 'Cảnh Báo Mẫu Nhỏ' = IF([Số Vụ Gian Lận] < 30, "Cảnh báo mẫu nhỏ (n < 30) - Xem Wilson CI", "Đạt chuẩn mẫu (n >= 30)")
+		displayFolder: 03. Kiểm Định & Ngưỡng Tin Cậy
+		lineageTag: 1a5305c0-11f3-46ec-98f0-ea9d5f4b54b4
+
+	column tx_id
+		dataType: int64
+		isKey
+		lineageTag: c2ac34e2-e9c7-4a9f-aa33-04b3fb0a8add
+		summarizeBy: none
+		sourceColumn: tx_id
+
+	column date_sk
+		dataType: int64
+		isHidden
+		lineageTag: cab90c0f-f55e-4637-8e26-acd8c9964e86
+		summarizeBy: none
+		sourceColumn: date_sk
+
+	column time_bucket_sk
+		dataType: int64
+		isHidden
+		lineageTag: 68699384-1626-47b8-8ff9-0f701dde1118
+		summarizeBy: none
+		sourceColumn: time_bucket_sk
+
+	column amount_tier_sk
+		dataType: int64
+		isHidden
+		lineageTag: d39c9938-1b80-4f44-9349-c0a1a8c2d35e
+		summarizeBy: none
+		sourceColumn: amount_tier_sk
+
+	column class_sk
+		dataType: int64
+		isHidden
+		lineageTag: 38021d79-a5ed-448c-8a5e-b99f17562bbd
+		summarizeBy: none
+		sourceColumn: class_sk
+
+	column time_sec
+		dataType: double
+		lineageTag: fb153786-f9eb-4a36-8b61-afa3e52bbd68
+		summarizeBy: none
+		sourceColumn: time_sec
+
+	column amount_eur
+		dataType: double
+		formatString: #,##0.00 "€"
+		lineageTag: fbc9dd2f-78c0-40ff-afed-b68d1efe0558
+		summarizeBy: sum
+		sourceColumn: amount_eur
+
+	column pca_l2_norm
+		dataType: double
+		formatString: 0.0000
+		lineageTag: c8c24439-a5de-429f-a7de-8ac8b350ddc8
+		summarizeBy: average
+		sourceColumn: pca_l2_norm
+
+	column is_fraud
+		dataType: int64
+		lineageTag: bcd44afe-e82f-4dbd-92b4-88aa8957ee2d
+		summarizeBy: sum
+		sourceColumn: is_fraud
+
+	column is_exact_duplicate
+		dataType: boolean
+		lineageTag: 468505f6-57e3-4764-9ca1-66fd695e75f1
+		summarizeBy: none
+		sourceColumn: is_exact_duplicate
+
+	column dup_status_vi
+		dataType: string
+		lineageTag: 2dbdcd9c-f558-434d-a0b5-05a13ead41fe
+		summarizeBy: none
+		sourceColumn: dup_status_vi
+
+	column is_zero_amount
+		dataType: boolean
+		lineageTag: db31916a-f9a0-42d2-ae33-f86f4befef04
+		summarizeBy: none
+		sourceColumn: is_zero_amount
+
+	partition fact_transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_transactions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"tx_id", Int64.Type}, {"date_sk", Int64.Type}, {"time_bucket_sk", Int64.Type}, {"amount_tier_sk", Int64.Type}, {"class_sk", Int64.Type}, {"time_sec", type number}, {"amount_eur", type number}, {"pca_l2_norm", type number}, {"is_fraud", Int64.Type}, {"is_exact_duplicate", type logical}, {"dup_status_vi", type text}, {"is_zero_amount", type logical}}, "en-US")
+				in
+				    Typed
+

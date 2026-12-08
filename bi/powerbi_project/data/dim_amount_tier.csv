@@ -1,0 +1,8 @@
+amount_tier_sk,amount_tier_id,tier_label_vi,min_eur,max_eur,sort_order
+-1,UNKNOWN,00. Không xác định,,,0
+1,ZERO,"01. Zero-Auth (€0,00)",0.0,0.0,1
+2,MICRO,"02. Vi mô (€0,01 - €10)",0.01,10.0,2
+3,SMALL,"03. Nhỏ (€10,01 - €50)",10.01,50.0,3
+4,MEDIUM,"04. Trung bình (€50,01 - €250)",50.01,250.0,4
+5,LARGE,"05. Lớn (€250,01 - €1.000)",250.01,1000.0,5
+6,HIGH_VALUE,06. Giá trị cao (> €1.000),1000.01,1000000000.0,6
