@@ -19,6 +19,8 @@ table dim_date
 		summarizeBy: none
 		sourceColumn: full_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column day_num
 		dataType: int64
 		lineageTag: 3fd7d438-52c0-48e2-8c1e-5817fe0daf51

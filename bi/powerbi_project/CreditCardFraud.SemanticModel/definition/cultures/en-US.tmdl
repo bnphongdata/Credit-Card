@@ -1,0 +1,221 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "fact_transactions.phơi_nhiễm_gian_lận_eur": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_transactions",
+			          "ConceptualProperty": "Phơi Nhiễm Gian Lận (EUR)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tiền bị gian lận (EUR)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_transactions.tổng_giao_dịch": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_transactions",
+			          "ConceptualProperty": "Tổng Giao Dịch"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số giao dịch": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_transactions.số_vụ_gian_lận": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_transactions",
+			          "ConceptualProperty": "Số Vụ Gian Lận"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số vụ gian lận": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_transactions.tỷ_trọng_phơi_nhiễm_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_transactions",
+			          "ConceptualProperty": "Tỷ Trọng Phơi Nhiễm %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Tổng thiệt hại": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_transactions.tỷ_lệ_gian_lận_bps": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_transactions",
+			          "ConceptualProperty": "Tỷ Lệ Gian Lận (bps)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tỷ lệ (bps)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_transactions.wilson_ci_hạ_bps": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_transactions",
+			          "ConceptualProperty": "Wilson CI Hạ (bps)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Wilson Hạ (bps)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_transactions.wilson_ci_thượng_bps": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_transactions",
+			          "ConceptualProperty": "Wilson CI Thượng (bps)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Wilson Thượng (bps)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_transactions.chênh_lệch_so_với_nền_bps": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_transactions",
+			          "ConceptualProperty": "Chênh Lệch So Với Nền (bps)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Δ So với nền": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_transactions.cảnh_báo_mẫu_nhỏ": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_transactions",
+			          "ConceptualProperty": "Cảnh Báo Mẫu Nhỏ"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Độ tin cậy mẫu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_amount_tier.tier_label_vi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_amount_tier",
+			          "ConceptualProperty": "tier_label_vi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mức giá trị": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

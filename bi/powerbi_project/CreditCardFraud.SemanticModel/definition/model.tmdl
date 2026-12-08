@@ -7,7 +7,11 @@ model CreditCardFraudModel
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_ProTooling = ["MCP-PBIModeling"]
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["dim_date","dim_time_bucket","dim_amount_tier","dim_risk_class","fact_transactions","mart_pca_effect_sizes","mart_kitagawa_decomposition","mart_cfo_threshold_curve","DataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
 
 ref table dim_date
 ref table dim_time_bucket
@@ -17,4 +21,6 @@ ref table fact_transactions
 ref table mart_pca_effect_sizes
 ref table mart_kitagawa_decomposition
 ref table mart_cfo_threshold_curve
+
+ref cultureInfo en-US
 

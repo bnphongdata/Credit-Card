@@ -2,3 +2,5 @@
 expression DataFolder = "D:\Data Analyst\Credit Card\bi\powerbi_project\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 9708e4b9-4aa0-42e9-9df4-c3f85ddbaefd
 
+	annotation PBI_ResultType = Text
+

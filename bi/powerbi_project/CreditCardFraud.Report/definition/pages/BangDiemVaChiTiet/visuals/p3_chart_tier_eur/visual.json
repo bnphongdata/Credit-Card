@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "p1_chart_tier_eur",
+  "name": "p3_chart_tier_eur",
   "position": {
-    "x": 648,
-    "y": 216,
-    "z": 9,
-    "height": 236,
-    "width": 616,
-    "tabOrder": 9
+    "x": 20,
+    "y": 134,
+    "z": 5,
+    "height": 230,
+    "width": 612,
+    "tabOrder": 5
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -61,7 +61,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4A89AC'"
+                      "Value": "'#4F6BED'"
                     }
                   }
                 }
@@ -85,7 +85,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#334155'"
+                      "Value": "'#3F3F46'"
                     }
                   }
                 }
@@ -94,7 +94,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
                 }
               }
             }
@@ -129,7 +129,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#64748B'"
+                      "Value": "'#71717A'"
                     }
                   }
                 }
@@ -160,7 +160,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#64748B'"
+                      "Value": "'#71717A'"
                     }
                   }
                 }
@@ -178,7 +178,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E4E8F0'"
                     }
                   }
                 }
@@ -209,7 +209,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Giao dịch trên €250 chiếm tới 74% tổng tiền bị mất'"
+                  "Value": "'Tổng tiền gian lận theo mức giá trị (EUR)'"
                 }
               }
             },
@@ -218,7 +218,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#18181B'"
                     }
                   }
                 }
@@ -227,7 +227,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -265,7 +265,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "0D"
                 }
               }
             }
@@ -287,7 +287,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#E4E8F0'"
                     }
                   }
                 }
@@ -296,7 +296,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             }
@@ -318,7 +318,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -338,31 +338,38 @@
                 }
               }
             },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "45D"
+                }
+              }
+            },
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
+                  "Value": "22D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "2D"
                 }
               }
             },
             "shadowDistance": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             },
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "65D"
                 }
               }
             }
@@ -382,7 +389,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tổng tiền gian lận (EUR) tập trung ở nhóm Lớn (€250–€1.000) và Giá trị cao (> €1.000)'"
+                  "Value": "'Giao dịch > €250 chiếm 74% tổng tiền mất'"
                 }
               }
             },
@@ -391,7 +398,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#64748B'"
+                      "Value": "'#71717A'"
                     }
                   }
                 }
@@ -400,7 +407,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
                 }
               }
             },

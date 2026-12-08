@@ -32,11 +32,6 @@
           "name": "ExecutiveTheme.json",
           "path": "ExecutiveTheme.json",
           "type": "CustomTheme"
-        },
-        {
-          "name": "SoftMeshBackdrop.svg",
-          "path": "SoftMeshBackdrop.svg",
-          "type": "Image"
         }
       ]
     }

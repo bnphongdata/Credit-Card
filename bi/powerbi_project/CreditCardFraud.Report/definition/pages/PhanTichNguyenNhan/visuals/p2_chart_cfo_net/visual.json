@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p2_chart_cfo_net",
   "position": {
-    "x": 16,
-    "y": 408,
-    "z": 6,
-    "height": 296,
-    "width": 616,
-    "tabOrder": 6
+    "x": 20,
+    "y": 424,
+    "z": 7,
+    "height": 276,
+    "width": 612,
+    "tabOrder": 7
   },
   "visual": {
     "visualType": "lineChart",
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2D767F'"
+                      "Value": "'#4F6BED'"
                     }
                   }
                 }
@@ -84,7 +84,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#334155'"
+                      "Value": "'#3F3F46'"
                     }
                   }
                 }
@@ -93,7 +93,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
                 }
               }
             }
@@ -128,7 +128,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#64748B'"
+                      "Value": "'#71717A'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#64748B'"
+                      "Value": "'#71717A'"
                     }
                   }
                 }
@@ -177,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E4E8F0'"
                     }
                   }
                 }
@@ -208,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ngưỡng τ* = 0,95 giúp tiết kiệm ròng cao nhất (€13.832)'"
+                  "Value": "'Tiết kiệm ròng theo ngưỡng τ (Đỉnh tại τ* = 0,95: €13.832)'"
                 }
               }
             },
@@ -217,7 +217,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#18181B'"
                     }
                   }
                 }
@@ -226,7 +226,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -264,7 +264,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "0D"
                 }
               }
             }
@@ -286,7 +286,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#E4E8F0'"
                     }
                   }
                 }
@@ -295,7 +295,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             }
@@ -317,7 +317,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -337,31 +337,38 @@
                 }
               }
             },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "45D"
+                }
+              }
+            },
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
+                  "Value": "22D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "2D"
                 }
               }
             },
             "shadowDistance": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             },
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "65D"
                 }
               }
             }
@@ -381,7 +388,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tiết kiệm ròng = Tiền chặn được - (€5,00 × Cảnh báo) - (€2,50 × Báo nhầm)'"
+                  "Value": "'Tiết kiệm ròng = Tiền chặn được - (€5 × Cảnh báo) - (€2,5 × Báo nhầm)'"
                 }
               }
             },
@@ -390,7 +397,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#64748B'"
+                      "Value": "'#71717A'"
                     }
                   }
                 }
@@ -399,7 +406,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
                 }
               }
             },

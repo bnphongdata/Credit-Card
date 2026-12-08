@@ -1,41 +1,41 @@
 {
-  "name": "BentoGlassCalmVI",
+  "name": "BentoCleanBlueVI",
   "dataColors": [
-    "#2C4059",
-    "#2D767F",
-    "#EA5455",
-    "#EF7B3E",
-    "#49BEB6",
-    "#FFD461",
-    "#4A89AC",
-    "#64748B"
+    "#4F6BED",
+    "#93B4F8",
+    "#18181B",
+    "#EF5350",
+    "#10B981",
+    "#A1A1AA",
+    "#6366F1",
+    "#CBD5E1"
   ],
-  "background": "#EEF2F6",
-  "foreground": "#1E293B",
-  "tableAccent": "#2D767F",
-  "good": "#49BEB6",
-  "neutral": "#EF7B3E",
-  "bad": "#EA5455",
+  "background": "#E9EDF4",
+  "foreground": "#18181B",
+  "tableAccent": "#4F6BED",
+  "good": "#10B981",
+  "neutral": "#F59E0B",
+  "bad": "#EF5350",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "color": "#0F172A",
-      "fontSize": 11
+      "color": "#18181B",
+      "fontSize": 10.5
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "color": "#1E293B",
-      "fontSize": 11
+      "color": "#18181B",
+      "fontSize": 10.5
     },
     "label": {
       "fontFace": "Segoe UI",
-      "color": "#64748B",
-      "fontSize": 9.5
+      "color": "#71717A",
+      "fontSize": 9
     },
     "callout": {
-      "fontFace": "DIN",
-      "color": "#0F172A",
-      "fontSize": 23
+      "fontFace": "Segoe UI Semibold",
+      "color": "#18181B",
+      "fontSize": 22
     }
   },
   "visualStyles": {
@@ -48,7 +48,7 @@
                 "color": "#FFFFFF"
               }
             },
-            "transparency": 8
+            "transparency": 0
           }
         ],
         "border": [
@@ -56,10 +56,10 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#E4E8F0"
               }
             },
-            "radius": 16
+            "radius": 18
           }
         ],
         "dropShadow": [
@@ -67,15 +67,16 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#0F172A"
+                "color": "#475569"
               }
             },
             "preset": "Custom",
             "position": "Outer",
-            "shadowBlur": 18,
-            "shadowSpread": 0,
-            "shadowDistance": 4,
-            "transparency": 90
+            "angle": 45,
+            "shadowBlur": 22,
+            "shadowSpread": 2,
+            "shadowDistance": 8,
+            "transparency": 65
           }
         ]
       }

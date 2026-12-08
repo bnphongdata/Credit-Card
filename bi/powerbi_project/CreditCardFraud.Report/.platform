@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CreditCardFraud"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c36d2426-0936-498b-a2c5-b1918772b21d"
+  }
+}

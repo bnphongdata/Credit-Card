@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CreditCardFraud"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8ecc5cf6-75ff-42ff-9ae7-7f97afebf547"
+  }
+}

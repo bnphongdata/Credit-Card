@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "p3_header",
+  "name": "p2_brand",
   "position": {
-    "x": 16,
+    "x": 20,
     "y": 16,
     "z": 0,
-    "height": 64,
-    "width": 696,
+    "height": 52,
+    "width": 684,
     "tabOrder": 0
   },
   "visual": {
@@ -19,24 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Bảng Thống Kê Chi Tiết Theo Mức Tiền & Khung Giờ",
+                    "value": "🛡️ FraudGuard BI  •  Nguyên Nhân & Mô Hình ML",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "13pt",
+                      "fontSize": "11pt",
                       "fontFamily": "Segoe UI Semibold",
-                      "color": "#0F172A"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Tra cứu theo ngày, khung giờ, trạng thái trùng lặp kèm khoảng tin cậy Wilson 95% và cảnh báo mẫu nhỏ.",
-                    "textStyle": {
-                      "fontSize": "9.5pt",
-                      "fontFamily": "Segoe UI",
-                      "color": "#64748B"
+                      "color": "#18181B"
                     }
                   }
                 ]
@@ -47,6 +35,51 @@
       ]
     },
     "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#18181B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.5D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "background": [
         {
           "properties": {
@@ -71,7 +104,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "0D"
                 }
               }
             }
@@ -93,7 +126,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#E4E8F0'"
                     }
                   }
                 }
@@ -102,7 +135,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "24D"
                 }
               }
             }
@@ -124,7 +157,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -144,31 +177,38 @@
                 }
               }
             },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "45D"
+                }
+              }
+            },
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
+                  "Value": "22D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "2D"
                 }
               }
             },
             "shadowDistance": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             },
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "65D"
                 }
               }
             }

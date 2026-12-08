@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p1_ban_sav",
   "position": {
-    "x": 964,
-    "y": 96,
-    "z": 7,
-    "height": 104,
-    "width": 300,
-    "tabOrder": 7
+    "x": 380,
+    "y": 134,
+    "z": 6,
+    "height": 102,
+    "width": 212,
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "card",
@@ -51,14 +51,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "19D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'DIN'"
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tiết kiệm ròng Ngày 2 (τ* = 0,95)'"
+                  "Value": "'Tiết kiệm ròng ML'"
                 }
               }
             },
@@ -102,7 +102,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E0E7FF'"
                     }
                   }
                 }
@@ -111,7 +111,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -140,7 +140,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2D767F'"
+                      "Value": "'#4F6BED'"
                     }
                   }
                 }
@@ -171,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2D767F'"
+                      "Value": "'#4F6BED'"
                     }
                   }
                 }
@@ -180,7 +180,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             }
@@ -202,7 +202,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -222,31 +222,38 @@
                 }
               }
             },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "45D"
+                }
+              }
+            },
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
+                  "Value": "22D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "2D"
                 }
               }
             },
             "shadowDistance": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             },
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "65D"
                 }
               }
             }
@@ -266,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'182 cảnh báo | Chính xác 81,3% | Bắt 73,6%'"
+                  "Value": "'τ* = 0,95 | Chính xác 81,3%'"
                 }
               }
             },
@@ -275,7 +282,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CCFBF1'"
+                      "Value": "'#C7D2FE'"
                     }
                   }
                 }
@@ -284,7 +291,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
                 }
               }
             },

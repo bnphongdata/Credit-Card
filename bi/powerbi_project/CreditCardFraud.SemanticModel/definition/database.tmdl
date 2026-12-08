@@ -1,4 +1,4 @@
 /// Mô hình ngữ nghĩa Star Schema phân tích rủi ro gian lận thẻ tín dụng — Tác giả: Bùi Nhất Phong (bnphongdata)
-database CreditCardFraudModel
+database
 	compatibilityLevel: 1600
 

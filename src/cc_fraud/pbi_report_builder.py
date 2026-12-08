@@ -1,13 +1,14 @@
-"""Build Vietnamese 3-Page Bento-Glassmorphism Power BI (.pbip + PBIR 2.0.0) Report.
+"""Build Vietnamese 3-Page Bento-Grid Power BI (.pbip + PBIR 2.0.0) Report.
 
 Author: Bùi Nhất Phong (bnphongdata)
-Design System: Midnight Slate & Soft Coral + Bento 16px Rounding + Glassmorphism + Diffused Shadows
+Design System: Finexy/Calescence Bento Grid + Pure #FFFFFF Cards on #E9EDF4 + Clear Drop Shadows + Periwinkle/Indigo Accent
 """
 
 from __future__ import annotations
 
 import json
 import re
+import shutil
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -28,15 +29,15 @@ SCHEMA_PAGES = "https://developer.microsoft.com/json-schemas/fabric/item/report/
 SCHEMA_PAGE = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json"
 SCHEMA_VISUAL = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json"
 
-# Midnight Slate & Soft Coral Palette (Calm, Eye-Friendly)
-SLATE_NAVY = "#2C4059"
-OCEAN_TEAL = "#2D767F"
-SOFT_CORAL = "#EA5455"
-WARM_APRICOT = "#EF7B3E"
-MINT_TEAL = "#49BEB6"
-STEEL_BLUE = "#4A89AC"
-TEXT_INK = "#0F172A"
-TEXT_MUTED = "#64748B"
+# Calm 2-Tone Cohesive Palette (Indigo-Blue + Soft Periwinkle on Neutral Mist)
+CANVAS_BG = "#E9EDF4"
+CARD_WHITE = "#FFFFFF"
+INK_DARK = "#18181B"
+INK_MUTED = "#71717A"
+ACCENT_BLUE = "#4F6BED"
+SOFT_BLUE = "#93B4F8"
+ALERT_CORAL = "#EF5350"
+BORDER_SUBTLE = "#E4E8F0"
 
 
 def _write_json(path: Path, data: dict) -> None:
@@ -63,23 +64,42 @@ def _proj(field: dict, query_ref: str, display_name: str | None = None) -> dict:
     return out
 
 
+def _visible_shadow() -> list[dict]:
+    return [
+        {
+            "properties": {
+                "show": _lit("true"),
+                "color": {"solid": {"color": _lit("'#475569'")}},
+                "position": _lit("'Outer'"),
+                "preset": _lit("'Custom'"),
+                "angle": _lit("45D"),
+                "shadowBlur": _lit("22D"),
+                "shadowSpread": _lit("2D"),
+                "shadowDistance": _lit("8D"),
+                "transparency": _lit("65D"),
+            }
+        }
+    ]
+
+
 def _bento_container(
     title: str,
     subtitle: str | None = None,
-    bg_hex: str = "#FFFFFF",
-    bg_transparency: int = 8,
-    border_hex: str = "#FFFFFF",
-    title_hex: str = TEXT_INK,
-    subtitle_hex: str = TEXT_MUTED,
+    bg_hex: str = CARD_WHITE,
+    border_hex: str = BORDER_SUBTLE,
+    title_hex: str = INK_DARK,
+    subtitle_hex: str = INK_MUTED,
+    radius: int = 18,
+    show_title: bool = True,
 ) -> dict:
     objs: dict = {
         "title": [
             {
                 "properties": {
-                    "show": _lit("true"),
+                    "show": _lit("true" if show_title else "false"),
                     "text": _lit(f"'{title}'"),
                     "fontColor": {"solid": {"color": _lit(f"'{title_hex}'")}},
-                    "fontSize": _lit("11D"),
+                    "fontSize": _lit("10.5D"),
                     "fontFamily": _lit("'Segoe UI Semibold'"),
                 }
             }
@@ -89,7 +109,7 @@ def _bento_container(
                 "properties": {
                     "show": _lit("true"),
                     "color": {"solid": {"color": _lit(f"'{bg_hex}'")}},
-                    "transparency": _lit(f"{bg_transparency}D"),
+                    "transparency": _lit("0D"),
                 }
             }
         ],
@@ -98,24 +118,11 @@ def _bento_container(
                 "properties": {
                     "show": _lit("true"),
                     "color": {"solid": {"color": _lit(f"'{border_hex}'")}},
-                    "radius": _lit("16D"),
+                    "radius": _lit(f"{radius}D"),
                 }
             }
         ],
-        "dropShadow": [
-            {
-                "properties": {
-                    "show": _lit("true"),
-                    "color": {"solid": {"color": _lit("'#0F172A'")}},
-                    "position": _lit("'Outer'"),
-                    "preset": _lit("'Custom'"),
-                    "shadowBlur": _lit("18D"),
-                    "shadowSpread": _lit("0D"),
-                    "shadowDistance": _lit("4D"),
-                    "transparency": _lit("90D"),
-                }
-            }
-        ],
+        "dropShadow": _visible_shadow(),
     }
     if subtitle:
         objs["subTitle"] = [
@@ -124,7 +131,7 @@ def _bento_container(
                     "show": _lit("true"),
                     "text": _lit(f"'{subtitle}'"),
                     "fontColor": {"solid": {"color": _lit(f"'{subtitle_hex}'")}},
-                    "fontSize": _lit("9D"),
+                    "fontSize": _lit("8.5D"),
                     "fontFamily": _lit("'Segoe UI'"),
                 }
             }
@@ -132,9 +139,10 @@ def _bento_container(
     return objs
 
 
-def _make_textbox(
+def _make_canvas_greeting(
     vid: str, x: int, y: int, w: int, h: int, z: int, headline: str, subline: str
 ) -> dict:
+    """Floating greeting text directly on the #E9EDF4 canvas (Finexy / Influency style)."""
     return {
         "$schema": SCHEMA_VISUAL,
         "name": vid,
@@ -152,9 +160,9 @@ def _make_textbox(
                                             "value": headline,
                                             "textStyle": {
                                                 "fontWeight": "bold",
-                                                "fontSize": "13pt",
+                                                "fontSize": "16pt",
                                                 "fontFamily": "Segoe UI Semibold",
-                                                "color": "#0F172A",
+                                                "color": "#18181B",
                                             },
                                         }
                                     ]
@@ -166,7 +174,7 @@ def _make_textbox(
                                             "textStyle": {
                                                 "fontSize": "9.5pt",
                                                 "fontFamily": "Segoe UI",
-                                                "color": "#64748B",
+                                                "color": "#71717A",
                                             },
                                         }
                                     ]
@@ -177,39 +185,49 @@ def _make_textbox(
                 ]
             },
             "visualContainerObjects": {
-                "background": [
-                    {
-                        "properties": {
-                            "show": _lit("true"),
-                            "color": {"solid": {"color": _lit("'#FFFFFF'")}},
-                            "transparency": _lit("10D"),
-                        }
-                    }
-                ],
-                "border": [
-                    {
-                        "properties": {
-                            "show": _lit("true"),
-                            "color": {"solid": {"color": _lit("'#FFFFFF'")}},
-                            "radius": _lit("16D"),
-                        }
-                    }
-                ],
-                "dropShadow": [
-                    {
-                        "properties": {
-                            "show": _lit("true"),
-                            "color": {"solid": {"color": _lit("'#0F172A'")}},
-                            "position": _lit("'Outer'"),
-                            "preset": _lit("'Custom'"),
-                            "shadowBlur": _lit("18D"),
-                            "shadowSpread": _lit("0D"),
-                            "shadowDistance": _lit("4D"),
-                            "transparency": _lit("90D"),
-                        }
-                    }
-                ],
+                "background": [{"properties": {"show": _lit("false")}}],
+                "border": [{"properties": {"show": _lit("false")}}],
+                "dropShadow": [{"properties": {"show": _lit("false")}}],
             },
+        },
+    }
+
+
+def _make_top_pill_brand(
+    vid: str, x: int, y: int, w: int, h: int, z: int, label: str
+) -> dict:
+    return {
+        "$schema": SCHEMA_VISUAL,
+        "name": vid,
+        "position": {"x": x, "y": y, "z": z, "height": h, "width": w, "tabOrder": z},
+        "visual": {
+            "visualType": "textbox",
+            "objects": {
+                "general": [
+                    {
+                        "properties": {
+                            "paragraphs": [
+                                {
+                                    "textRuns": [
+                                        {
+                                            "value": label,
+                                            "textStyle": {
+                                                "fontWeight": "bold",
+                                                "fontSize": "11pt",
+                                                "fontFamily": "Segoe UI Semibold",
+                                                "color": "#18181B",
+                                            },
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "visualContainerObjects": _bento_container(
+                "", bg_hex=CARD_WHITE, border_hex=BORDER_SUBTLE, radius=24, show_title=False
+            ),
         },
     }
 
@@ -234,13 +252,13 @@ def _make_slicer(
                 "items": [
                     {
                         "properties": {
-                            "fontColor": {"solid": {"color": _lit("'#1E293B'")}},
+                            "fontColor": {"solid": {"color": _lit("'#18181B'")}},
                             "fontFamily": _lit("'Segoe UI'"),
                         }
                     }
                 ],
             },
-            "visualContainerObjects": _bento_container(title, bg_transparency=10),
+            "visualContainerObjects": _bento_container(title, radius=20),
         },
     }
 
@@ -257,14 +275,13 @@ def _make_card(
     title: str,
     subtitle: str,
     is_hero: bool = False,
-    accent_hex: str = SLATE_NAVY,
+    val_size: int = 22,
 ) -> dict:
-    bg_hex = OCEAN_TEAL if is_hero else "#FFFFFF"
-    bg_trans = 0 if is_hero else 8
-    border_hex = OCEAN_TEAL if is_hero else "#FFFFFF"
-    title_hex = "#E2E8F0" if is_hero else TEXT_MUTED
-    sub_hex = "#CCFBF1" if is_hero else TEXT_MUTED
-    val_hex = "#FFFFFF" if is_hero else accent_hex
+    bg_hex = ACCENT_BLUE if is_hero else CARD_WHITE
+    border_hex = ACCENT_BLUE if is_hero else BORDER_SUBTLE
+    title_hex = "#E0E7FF" if is_hero else INK_MUTED
+    sub_hex = "#C7D2FE" if is_hero else INK_MUTED
+    val_hex = "#FFFFFF" if is_hero else INK_DARK
 
     return {
         "$schema": SCHEMA_VISUAL,
@@ -282,8 +299,8 @@ def _make_card(
                     {
                         "properties": {
                             "color": {"solid": {"color": _lit(f"'{val_hex}'")}},
-                            "fontSize": _lit("23D"),
-                            "fontFamily": _lit("'DIN'"),
+                            "fontSize": _lit(f"{val_size}D"),
+                            "fontFamily": _lit("'Segoe UI Semibold'"),
                         }
                     }
                 ],
@@ -293,10 +310,10 @@ def _make_card(
                 title,
                 subtitle,
                 bg_hex=bg_hex,
-                bg_transparency=bg_trans,
                 border_hex=border_hex,
                 title_hex=title_hex,
                 subtitle_hex=sub_hex,
+                radius=18,
             ),
         },
     }
@@ -316,11 +333,9 @@ def _make_chart(
     y_msr: str,
     title: str,
     subtitle: str,
-    bar_hex: str = STEEL_BLUE,
+    bar_hex: str = ACCENT_BLUE,
     y_display_name: str | None = None,
 ) -> dict:
-    axis_color = _lit("'#64748B'")
-    grid_color = _lit("'#E2E8F0'")
     objs: dict = {
         "dataPoint": [
             {"properties": {"fill": {"solid": {"color": _lit(f"'{bar_hex}'")}}}}
@@ -329,8 +344,8 @@ def _make_chart(
             {
                 "properties": {
                     "show": _lit("true"),
-                    "color": {"solid": {"color": _lit("'#334155'")}},
-                    "fontSize": _lit("9D"),
+                    "color": {"solid": {"color": _lit("'#3F3F46'")}},
+                    "fontSize": _lit("8.5D"),
                 }
             }
         ],
@@ -339,7 +354,7 @@ def _make_chart(
             {
                 "properties": {
                     "showAxisTitle": _lit("false"),
-                    "labelColor": {"solid": {"color": axis_color}},
+                    "labelColor": {"solid": {"color": _lit("'#71717A'")}},
                     "gridlineShow": _lit("false"),
                 }
             }
@@ -348,9 +363,9 @@ def _make_chart(
             {
                 "properties": {
                     "showAxisTitle": _lit("false"),
-                    "labelColor": {"solid": {"color": axis_color}},
+                    "labelColor": {"solid": {"color": _lit("'#71717A'")}},
                     "gridlineShow": _lit("true"),
-                    "gridlineColor": {"solid": {"color": grid_color}},
+                    "gridlineColor": {"solid": {"color": _lit("'#E4E8F0'")}},
                     "gridlineStyle": _lit("'dashed'"),
                 }
             }
@@ -378,7 +393,7 @@ def _make_chart(
                 }
             },
             "objects": objs,
-            "visualContainerObjects": _bento_container(title, subtitle),
+            "visualContainerObjects": _bento_container(title, subtitle, radius=18),
         },
     }
 
@@ -409,8 +424,8 @@ def _make_table(
                 "columnHeaders": [
                     {
                         "properties": {
-                            "fontColor": {"solid": {"color": _lit("'#1E293B'")}},
-                            "backColor": {"solid": {"color": _lit("'#F1F5F9'")}},
+                            "fontColor": {"solid": {"color": _lit("'#18181B'")}},
+                            "backColor": {"solid": {"color": _lit("'#F4F6FA'")}},
                             "fontFamily": _lit("'Segoe UI Semibold'"),
                         }
                     }
@@ -418,9 +433,9 @@ def _make_table(
                 "values": [
                     {
                         "properties": {
-                            "fontColorPrimary": {"solid": {"color": _lit("'#1E293B'")}},
+                            "fontColorPrimary": {"solid": {"color": _lit("'#18181B'")}},
                             "backColorPrimary": {"solid": {"color": _lit("'#FFFFFF'")}},
-                            "backColorSecondary": {"solid": {"color": _lit("'#F8FAFC'")}},
+                            "backColorSecondary": {"solid": {"color": _lit("'#F9FAFC'")}},
                         }
                     }
                 ],
@@ -429,21 +444,23 @@ def _make_table(
                         "properties": {
                             "gridVertical": _lit("false"),
                             "gridHorizontal": _lit("true"),
-                            "gridHorizontalColor": {"solid": {"color": _lit("'#E2E8F0'")}},
+                            "gridHorizontalColor": {"solid": {"color": _lit("'#ECEFF5'")}},
                         }
                     }
                 ],
             },
-            "visualContainerObjects": _bento_container(title, subtitle),
+            "visualContainerObjects": _bento_container(title, subtitle, radius=18),
         },
     }
 
 
 def build_pbi_report() -> list[Path]:
-    """Generate Bento-Glassmorphism .pbip, .pbism, .pbir, Theme, SVG Mesh & 3 VI pages."""
+    """Generate Asymmetric Bento .pbip, .pbism, .pbir, Theme & 3 Vietnamese pages."""
+    if PAGES_DIR.exists():
+        shutil.rmtree(PAGES_DIR)
     written: list[Path] = []
 
-    # 1. Top-level .pbip and .pbism
+    # 1. Top-level .pbip, .pbism, .pbir
     pbip_path = PBI_ROOT / "CreditCardFraud.pbip"
     _write_json(
         pbip_path,
@@ -471,57 +488,58 @@ def build_pbi_report() -> list[Path]:
     )
     written.append(pbir_path)
 
-    # 2. Soft Glassmorphism Theme JSON (Midnight Slate & Soft Coral + Bento 16px + Diffused Shadow)
+    # 2. Clean 2-Tone Bento Theme JSON (#E9EDF4 canvas, pure #FFFFFF cards, strong visible shadow)
     theme_path = RES_DIR / "ExecutiveTheme.json"
     _write_json(
         theme_path,
         {
-            "name": "BentoGlassCalmVI",
+            "name": "BentoCleanBlueVI",
             "dataColors": [
-                SLATE_NAVY,
-                OCEAN_TEAL,
-                SOFT_CORAL,
-                WARM_APRICOT,
-                MINT_TEAL,
-                "#FFD461",
-                STEEL_BLUE,
-                TEXT_MUTED,
+                ACCENT_BLUE,
+                SOFT_BLUE,
+                INK_DARK,
+                ALERT_CORAL,
+                "#10B981",
+                "#A1A1AA",
+                "#6366F1",
+                "#CBD5E1",
             ],
-            "background": "#EEF2F6",
-            "foreground": "#1E293B",
-            "tableAccent": OCEAN_TEAL,
-            "good": MINT_TEAL,
-            "neutral": WARM_APRICOT,
-            "bad": SOFT_CORAL,
+            "background": CANVAS_BG,
+            "foreground": INK_DARK,
+            "tableAccent": ACCENT_BLUE,
+            "good": "#10B981",
+            "neutral": "#F59E0B",
+            "bad": ALERT_CORAL,
             "textClasses": {
-                "title": {"fontFace": "Segoe UI Semibold", "color": "#0F172A", "fontSize": 11},
-                "header": {"fontFace": "Segoe UI Semibold", "color": "#1E293B", "fontSize": 11},
-                "label": {"fontFace": "Segoe UI", "color": "#64748B", "fontSize": 9.5},
-                "callout": {"fontFace": "DIN", "color": "#0F172A", "fontSize": 23},
+                "title": {"fontFace": "Segoe UI Semibold", "color": INK_DARK, "fontSize": 10.5},
+                "header": {"fontFace": "Segoe UI Semibold", "color": INK_DARK, "fontSize": 10.5},
+                "label": {"fontFace": "Segoe UI", "color": INK_MUTED, "fontSize": 9},
+                "callout": {"fontFace": "Segoe UI Semibold", "color": INK_DARK, "fontSize": 22},
             },
             "visualStyles": {
                 "*": {
                     "*": {
                         "background": [
-                            {"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 8}
+                            {"color": {"solid": {"color": CARD_WHITE}}, "transparency": 0}
                         ],
                         "border": [
                             {
                                 "show": True,
-                                "color": {"solid": {"color": "#FFFFFF"}},
-                                "radius": 16,
+                                "color": {"solid": {"color": BORDER_SUBTLE}},
+                                "radius": 18,
                             }
                         ],
                         "dropShadow": [
                             {
                                 "show": True,
-                                "color": {"solid": {"color": "#0F172A"}},
+                                "color": {"solid": {"color": "#475569"}},
                                 "preset": "Custom",
                                 "position": "Outer",
-                                "shadowBlur": 18,
-                                "shadowSpread": 0,
-                                "shadowDistance": 4,
-                                "transparency": 90,
+                                "angle": 45,
+                                "shadowBlur": 22,
+                                "shadowSpread": 2,
+                                "shadowDistance": 8,
+                                "transparency": 65,
                             }
                         ],
                     }
@@ -531,36 +549,12 @@ def build_pbi_report() -> list[Path]:
     )
     written.append(theme_path)
 
-    # 3. Soft Pastel Gradient Mesh Backdrop SVG (powers translucent glassmorphism cards)
-    RES_DIR.mkdir(parents=True, exist_ok=True)
-    mesh_svg = RES_DIR / "SoftMeshBackdrop.svg"
-    mesh_svg.write_text(
-        """<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
-  <defs>
-    <radialGradient id="g1" cx="15%" cy="15%" r="55%">
-      <stop offset="0%" stop-color="#D8EEFA" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#EEF2F6" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g2" cx="88%" cy="22%" r="50%">
-      <stop offset="0%" stop-color="#E0F7F4" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#EEF2F6" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g3" cx="65%" cy="88%" r="55%">
-      <stop offset="0%" stop-color="#FDECE8" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#EEF2F6" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1280" height="720" fill="#EEF2F6"/>
-  <rect width="1280" height="720" fill="url(#g1)"/>
-  <rect width="1280" height="720" fill="url(#g2)"/>
-  <rect width="1280" height="720" fill="url(#g3)"/>
-</svg>
-""",
-        encoding="utf-8",
-    )
-    written.append(mesh_svg)
+    # Remove old SoftMeshBackdrop.svg if present so canvas stays clean #E9EDF4
+    old_svg = RES_DIR / "SoftMeshBackdrop.svg"
+    if old_svg.exists():
+        old_svg.unlink()
 
-    # 4. Report metadata
+    # 3. Report metadata
     version_path = DEF_DIR / "version.json"
     _write_json(version_path, {"$schema": SCHEMA_VERSION, "version": "2.0.0"})
     written.append(version_path)
@@ -602,12 +596,7 @@ def build_pbi_report() -> list[Path]:
                             "name": "ExecutiveTheme.json",
                             "path": "ExecutiveTheme.json",
                             "type": "CustomTheme",
-                        },
-                        {
-                            "name": "SoftMeshBackdrop.svg",
-                            "path": "SoftMeshBackdrop.svg",
-                            "type": "Image",
-                        },
+                        }
                     ],
                 },
             ],
@@ -617,9 +606,9 @@ def build_pbi_report() -> list[Path]:
     written.append(report_path)
 
     page_specs = [
-        ("TongQuanDieuHanh", "1. Tổng Quan Điều Hành"),
-        ("PhanTichNguyenNhan", "2. Nguyên Nhân & Mô Hình ML"),
-        ("BangDiemVaChiTiet", "3. Bảng Điểm & Chi Tiết"),
+        ("TongQuanDieuHanh", "1. Tổng Quan"),
+        ("PhanTichNguyenNhan", "2. Phân Tích & ML"),
+        ("BangDiemVaChiTiet", "3. Chi Tiết"),
     ]
     pages_meta_path = PAGES_DIR / "pages.json"
     _write_json(
@@ -632,7 +621,6 @@ def build_pbi_report() -> list[Path]:
     )
     written.append(pages_meta_path)
 
-    # Page definitions with soft gradient mesh background image
     for pid, display_name in page_specs:
         p_path = PAGES_DIR / pid / "page.json"
         _write_json(
@@ -648,23 +636,8 @@ def build_pbi_report() -> list[Path]:
                     "background": [
                         {
                             "properties": {
-                                "color": {"solid": {"color": _lit("'#EEF2F6'")}},
+                                "color": {"solid": {"color": _lit(f"'{CANVAS_BG}'")}},
                                 "transparency": _lit("0D"),
-                                "image": {
-                                    "image": {
-                                        "name": _lit("'SoftMeshBackdrop.svg'"),
-                                        "url": {
-                                            "expr": {
-                                                "ResourcePackageItem": {
-                                                    "PackageName": "RegisteredResources",
-                                                    "PackageType": 1,
-                                                    "ItemName": "SoftMeshBackdrop.svg",
-                                                }
-                                            }
-                                        },
-                                        "scaling": _lit("'Fill'"),
-                                    }
-                                },
                             }
                         }
                     ]
@@ -673,124 +646,146 @@ def build_pbi_report() -> list[Path]:
         )
         written.append(p_path)
 
-    # ================= PAGE 1: TỔNG QUAN ĐIỀU HÀNH =================
+    # ================= PAGE 1: ASYMMETRIC FINEXY-STYLE BENTO GRID =================
     p1_visuals = [
-        _make_textbox(
-            "p1_header",
-            16,
-            16,
-            696,
-            64,
-            0,
-            "Giám Sát Rủi Ro Gian Lận Thẻ Tín Dụng",
-            "284.807 giao dịch (€25,16M) ghi nhận €60.128 thiệt hại; lệnh €0,00 rủi ro gấp 8,7× và ngưỡng ML τ*=0,95 giúp tiết kiệm ròng €13.832.",
+        # Top pill bar + 3 pill slicers
+        _make_top_pill_brand("p1_brand", 20, 16, 684, 52, 0, "🛡️ FraudGuard BI  •  Phân Tích Thẻ Tín Dụng"),
+        _make_slicer("p1_slicer_day", 720, 16, 172, 52, 1, "dim_date", "day_label_vi", "Ngày"),
+        _make_slicer("p1_slicer_win", 904, 16, 172, 52, 2, "dim_time_bucket", "time_window_vi", "Khung giờ"),
+        _make_slicer("p1_slicer_tier", 1088, 16, 172, 52, 3, "dim_amount_tier", "tier_label_vi", "Mức tiền"),
+        # Clean floating greeting directly on canvas (Finexy / Influency style)
+        _make_canvas_greeting(
+            "p1_greeting",
+            22,
+            76,
+            1236,
+            50,
+            4,
+            "Xin chào, Bùi Nhất Phong — Tổng Quan Rủi Ro Thẻ",
+            "284.807 giao dịch (€25,16M) • Kiểm thử độc lập Ngày 2: ngưỡng ML τ* = 0,95 tiết kiệm ròng €13.832",
         ),
-        _make_slicer("p1_slicer_day", 728, 16, 168, 64, 1, "dim_date", "day_label_vi", "Ngày giao dịch"),
-        _make_slicer("p1_slicer_win", 908, 16, 172, 64, 2, "dim_time_bucket", "time_window_vi", "Khung giờ"),
-        _make_slicer("p1_slicer_tier", 1092, 16, 172, 64, 3, "dim_amount_tier", "tier_label_vi", "Mức tiền"),
+        # Left Column Top: Tall Balance Card
         _make_card(
             "p1_ban_vol",
-            16,
-            96,
-            300,
-            104,
-            4,
+            20,
+            134,
+            344,
+            220,
+            5,
             "fact_transactions",
             "Tổng Giá Trị (EUR)",
             "Tổng giá trị giao dịch (48h)",
-            "284.807 GD | Trung vị €22,00",
+            "284.807 giao dịch • Trung vị €22,00",
             is_hero=False,
-            accent_hex=SLATE_NAVY,
+            val_size=26,
+        ),
+        # Center Column: 2x2 Bento KPI Matrix (Finexy style: 1 Hero Blue + 3 Crisp White)
+        _make_card(
+            "p1_ban_sav",
+            380,
+            134,
+            212,
+            102,
+            6,
+            "mart_cfo_threshold_curve",
+            "Lợi Ích Ròng Tối Đa (EUR)",
+            "Tiết kiệm ròng ML",
+            "τ* = 0,95 | Chính xác 81,3%",
+            is_hero=True,
+            val_size=19,
         ),
         _make_card(
             "p1_ban_exp",
-            332,
-            96,
-            300,
-            104,
-            5,
+            608,
+            134,
+            212,
+            102,
+            7,
             "fact_transactions",
             "Phơi Nhiễm Gian Lận (EUR)",
-            "Tổng tiền bị gian lận",
-            "492 vụ | 20% vụ lớn chiếm 82,0% tiền mất",
+            "Tổng tiền gian lận",
+            "492 vụ | 20% vụ = 82% tiền",
             is_hero=False,
-            accent_hex=SOFT_CORAL,
+            val_size=19,
         ),
         _make_card(
             "p1_ban_rate",
-            648,
-            96,
-            300,
-            104,
-            6,
+            380,
+            252,
+            212,
+            102,
+            8,
             "fact_transactions",
             "Tỷ Lệ Gian Lận (bps)",
-            "Tỷ lệ gian lận (bps = 0,01%)",
-            "Thử thẻ €0,00: 138,3 bps | Ban đêm: 48,2 bps",
+            "Tỷ lệ gian lận chung",
+            "Đêm 48,2 vs Ngày 13,8 bps",
             is_hero=False,
-            accent_hex=WARM_APRICOT,
+            val_size=19,
         ),
         _make_card(
-            "p1_ban_sav",
-            964,
-            96,
-            300,
-            104,
-            7,
-            "mart_cfo_threshold_curve",
-            "Lợi Ích Ròng Tối Đa (EUR)",
-            "Tiết kiệm ròng Ngày 2 (τ* = 0,95)",
-            "182 cảnh báo | Chính xác 81,3% | Bắt 73,6%",
-            is_hero=True,
+            "p1_ban_cnt",
+            608,
+            252,
+            212,
+            102,
+            9,
+            "fact_transactions",
+            "Số Vụ Gian Lận",
+            "Số giao dịch gian lận",
+            "Lệnh €0,00 rủi ro gấp 8,7×",
+            is_hero=False,
+            val_size=19,
         ),
+        # Right Column Top: Tier Rate Chart
         _make_chart(
             "p1_chart_tier_rate",
             "clusteredBarChart",
-            16,
-            216,
-            616,
-            236,
-            8,
+            836,
+            134,
+            424,
+            220,
+            10,
             "dim_amount_tier",
             "tier_label_vi",
             "fact_transactions",
             "Tỷ Lệ Gian Lận (bps)",
-            "Lệnh thử thẻ €0,00 có tỷ lệ gian lận cao nhất (138,3 bps)",
-            "Cao gấp 8,7× giao dịch có trả tiền | Nhóm €0,00 (n=25) & > €1.000 (n=9) cần xem Wilson CI",
-            bar_hex=SOFT_CORAL,
+            "Tỷ lệ gian lận theo mức tiền (bps)",
+            "Lệnh €0,00 cao nhất (138,3 bps)",
+            bar_hex=ACCENT_BLUE,
         ),
+        # Left Column Bottom: Time Window Breakdown
         _make_chart(
-            "p1_chart_tier_eur",
+            "p1_chart_win",
             "clusteredBarChart",
-            648,
-            216,
-            616,
-            236,
-            9,
-            "dim_amount_tier",
-            "tier_label_vi",
+            20,
+            370,
+            344,
+            330,
+            11,
+            "dim_time_bucket",
+            "time_window_vi",
             "fact_transactions",
-            "Phơi Nhiễm Gian Lận (EUR)",
-            "Giao dịch trên €250 chiếm tới 74% tổng tiền bị mất",
-            "Tổng tiền gian lận (EUR) tập trung ở nhóm Lớn (€250–€1.000) và Giá trị cao (> €1.000)",
-            bar_hex=STEEL_BLUE,
-            y_display_name="Tiền bị gian lận (EUR)",
+            "Tỷ Lệ Gian Lận (bps)",
+            "Rủi ro theo khung giờ (bps)",
+            "Ban đêm (00–05) gấp 3,5× ban ngày",
+            bar_hex=SOFT_BLUE,
         ),
+        # Bottom-Right Wide Card: 48h Trend Line Chart
         _make_chart(
             "p1_chart_hourly",
             "lineChart",
-            16,
-            468,
-            1248,
-            236,
-            10,
+            380,
+            370,
+            880,
+            330,
+            12,
             "dim_time_bucket",
             "hour_index",
             "fact_transactions",
             "Tỷ Lệ Gian Lận (bps)",
-            "Khung giờ đêm (00:00–05:59) rủi ro gấp 3,5× ban ngày, đỉnh tại Giờ 2 & Giờ 26",
-            "Diễn biến 48 giờ liên tục (0–23: Ngày 1, 24–47: Ngày 2) | Mức trung bình danh mục = 17,27 bps",
-            bar_hex=OCEAN_TEAL,
+            "Diễn biến tỷ lệ gian lận qua 48 giờ (Giờ 0–47)",
+            "Đỉnh bất thường tại Giờ 2 (133 bps) & Giờ 26 (205 bps) | Mức nền = 17,27 bps",
+            bar_hex=ACCENT_BLUE,
         ),
     ]
     for v in p1_visuals:
@@ -800,82 +795,83 @@ def build_pbi_report() -> list[Path]:
 
     # ================= PAGE 2: NGUYÊN NHÂN & MÔ HÌNH ML =================
     p2_visuals = [
-        _make_textbox(
-            "p2_header",
-            16,
-            16,
-            696,
-            64,
-            0,
-            "Đặc Trưng Phân Biệt Gian Lận & Tối Ưu Ngưỡng Cảnh Báo",
-            "Kiểm định Mann-Whitney + BH-FDR (27/30 tín hiệu đạt q < 0,05) và kiểm thử độc lập Ngày 2.",
+        _make_top_pill_brand("p2_brand", 20, 16, 684, 52, 0, "🛡️ FraudGuard BI  •  Nguyên Nhân & Mô Hình ML"),
+        _make_slicer("p2_slicer_day", 720, 16, 172, 52, 1, "dim_date", "day_label_vi", "Ngày"),
+        _make_slicer("p2_slicer_tier", 904, 16, 172, 52, 2, "dim_amount_tier", "tier_label_vi", "Mức tiền"),
+        _make_slicer("p2_slicer_dup", 1088, 16, 172, 52, 3, "fact_transactions", "dup_status_vi", "Trùng lặp"),
+        _make_canvas_greeting(
+            "p2_greeting",
+            22,
+            76,
+            1236,
+            50,
+            4,
+            "Đặc Trưng Phân Biệt & Tối Ưu Ngưỡng Cảnh Báo",
+            "Kiểm định Mann-Whitney + BH-FDR (27/30 biến đạt q < 0,05) và kiểm thử Out-of-Time Ngày 2",
         ),
-        _make_slicer("p2_slicer_day", 728, 16, 168, 64, 1, "dim_date", "day_label_vi", "Ngày giao dịch"),
-        _make_slicer("p2_slicer_tier", 908, 16, 172, 64, 2, "dim_amount_tier", "tier_label_vi", "Mức tiền"),
-        _make_slicer("p2_slicer_dup", 1092, 16, 172, 64, 3, "fact_transactions", "dup_status_vi", "Trạng thái trùng"),
         _make_chart(
             "p2_chart_pca",
             "clusteredBarChart",
-            16,
-            96,
-            616,
-            296,
-            4,
+            20,
+            134,
+            612,
+            274,
+            5,
             "mart_pca_effect_sizes",
             "feature_name",
             "mart_pca_effect_sizes",
             "Độ Lớn Cliff Delta",
-            "PCA L2 Norm, V14, V4, V12 & V11 phân tách rõ nhất (|δ| > 0,80)",
-            "Top 10 biến phân biệt giao dịch gian lận và hợp lệ sau hiệu chỉnh BH-FDR",
-            bar_hex=STEEL_BLUE,
+            "Top 10 biến phân tách mạnh nhất (|Cliff's δ|)",
+            "PCA L2 Norm, V14, V4, V12 & V11 đạt mức > 0,80",
+            bar_hex=ACCENT_BLUE,
         ),
         _make_chart(
             "p2_chart_kitagawa",
             "clusteredColumnChart",
             648,
-            96,
-            616,
-            296,
-            5,
+            134,
+            612,
+            274,
+            6,
             "mart_kitagawa_decomposition",
             "step_label_vi",
             "mart_kitagawa_decomposition",
             "Giá Trị Kitagawa (bps)",
-            "Ngày 2 giảm -4,45 bps do tỷ lệ gian lận giảm thật (-4,39 bps)",
-            "Phân rã Kitagawa: thay đổi cơ cấu mức tiền chỉ tác động -0,06 bps",
-            bar_hex=SLATE_NAVY,
+            "Phân rã Kitagawa: Ngày 1 → Ngày 2 (-4,45 bps)",
+            "Giảm thực chất -4,39 bps | Lệch cơ cấu chỉ -0,06 bps",
+            bar_hex=INK_DARK,
         ),
         _make_chart(
             "p2_chart_cfo_net",
             "lineChart",
-            16,
-            408,
-            616,
-            296,
-            6,
+            20,
+            424,
+            612,
+            276,
+            7,
             "mart_cfo_threshold_curve",
             "threshold",
             "mart_cfo_threshold_curve",
             "Lợi Ích Ròng CFO (EUR)",
-            "Ngưỡng τ* = 0,95 giúp tiết kiệm ròng cao nhất (€13.832)",
-            "Tiết kiệm ròng = Tiền chặn được - (€5,00 × Cảnh báo) - (€2,50 × Báo nhầm)",
-            bar_hex=OCEAN_TEAL,
+            "Tiết kiệm ròng theo ngưỡng τ (Đỉnh tại τ* = 0,95: €13.832)",
+            "Tiết kiệm ròng = Tiền chặn được - (€5 × Cảnh báo) - (€2,5 × Báo nhầm)",
+            bar_hex=ACCENT_BLUE,
         ),
         _make_chart(
             "p2_chart_cfo_prev",
             "lineChart",
             648,
-            408,
-            616,
-            296,
-            7,
+            424,
+            612,
+            276,
+            8,
             "mart_cfo_threshold_curve",
             "threshold",
             "mart_cfo_threshold_curve",
             "Gian Lận Chặn Được (EUR)",
             "Tổng tiền gian lận chặn được theo ngưỡng τ (Ngày 2: €26.122)",
-            "Hạ ngưỡng quá thấp sẽ làm chi phí rà soát và báo nhầm vượt tiền chặn được",
-            bar_hex=SOFT_CORAL,
+            "Ngưỡng quá thấp đẩy chi phí rà soát vượt tiền cứu được",
+            bar_hex=SOFT_BLUE,
         ),
     ]
     for v in p2_visuals:
@@ -883,62 +879,64 @@ def build_pbi_report() -> list[Path]:
         _write_json(vp, v)
         written.append(vp)
 
-    # ================= PAGE 3: BẢNG ĐIỂM & CHI TIẾT =================
+    # ================= PAGE 3: CHI TIẾT & BẢNG ĐIỂM =================
     p3_visuals = [
-        _make_textbox(
-            "p3_header",
-            16,
-            16,
-            696,
-            64,
-            0,
-            "Bảng Thống Kê Chi Tiết Theo Mức Tiền & Khung Giờ",
-            "Tra cứu theo ngày, khung giờ, trạng thái trùng lặp kèm khoảng tin cậy Wilson 95% và cảnh báo mẫu nhỏ.",
-        ),
-        _make_slicer("p3_slicer_day", 728, 16, 168, 64, 1, "dim_date", "day_label_vi", "Ngày giao dịch"),
-        _make_slicer("p3_slicer_win", 908, 16, 172, 64, 2, "dim_time_bucket", "time_window_vi", "Khung giờ"),
-        _make_slicer("p3_slicer_dup", 1092, 16, 172, 64, 3, "fact_transactions", "dup_status_vi", "Trạng thái trùng"),
-        _make_chart(
-            "p3_chart_win",
-            "clusteredBarChart",
-            16,
-            96,
-            616,
-            264,
+        _make_top_pill_brand("p3_brand", 20, 16, 684, 52, 0, "🛡️ FraudGuard BI  •  Bảng Điểm Chi Tiết"),
+        _make_slicer("p3_slicer_day", 720, 16, 172, 52, 1, "dim_date", "day_label_vi", "Ngày"),
+        _make_slicer("p3_slicer_win", 904, 16, 172, 52, 2, "dim_time_bucket", "time_window_vi", "Khung giờ"),
+        _make_slicer("p3_slicer_dup", 1088, 16, 172, 52, 3, "fact_transactions", "dup_status_vi", "Trùng lặp"),
+        _make_canvas_greeting(
+            "p3_greeting",
+            22,
+            76,
+            1236,
+            50,
             4,
-            "dim_time_bucket",
-            "time_window_vi",
+            "Bảng Tổng Hợp Theo Mức Tiền & Khoảng Tin Cậy Wilson 95%",
+            "Tra cứu chi tiết số giao dịch, số vụ gian lận, tiền bị mất và cảnh báo cỡ mẫu nhỏ (n < 30)",
+        ),
+        _make_chart(
+            "p3_chart_tier_eur",
+            "clusteredBarChart",
+            20,
+            134,
+            612,
+            230,
+            5,
+            "dim_amount_tier",
+            "tier_label_vi",
             "fact_transactions",
-            "Tỷ Lệ Gian Lận (bps)",
-            "Khung giờ đêm (00–05) đạt 48,2 bps — gấp 3,5× ban ngày",
-            "Kiểm định Chi-Square p = 2,64e-35 | Cần siết quy tắc kiểm tra vào ca đêm",
-            bar_hex=SOFT_CORAL,
+            "Phơi Nhiễm Gian Lận (EUR)",
+            "Tổng tiền gian lận theo mức giá trị (EUR)",
+            "Giao dịch > €250 chiếm 74% tổng tiền mất",
+            bar_hex=ACCENT_BLUE,
+            y_display_name="Tiền bị gian lận (EUR)",
         ),
         _make_chart(
             "p3_chart_cnt",
             "clusteredBarChart",
             648,
-            96,
-            616,
-            264,
-            5,
+            134,
+            612,
+            230,
+            6,
             "dim_amount_tier",
             "tier_label_vi",
             "fact_transactions",
             "Số Vụ Gian Lận",
-            "Số vụ gian lận tập trung ở nhóm Vi mô (€0,01–€10) & Trung bình",
-            "Kiểm tra điều kiện mẫu tối thiểu (n >= 30) khi so sánh tỷ lệ giữa các nhóm",
-            bar_hex=SLATE_NAVY,
+            "Số vụ gian lận theo mức giá trị",
+            "Kiểm tra điều kiện tối thiểu n >= 30 khi so sánh tỷ lệ",
+            bar_hex=SOFT_BLUE,
         ),
         _make_table(
             "p3_table_scorecard",
-            16,
-            376,
-            1248,
-            328,
-            6,
-            "Bảng tổng hợp rủi ro theo mức tiền (kèm Wilson 95% CI và độ tin cậy mẫu)",
-            "Tác giả: Bùi Nhất Phong (bnphongdata) | Midnight Slate & Soft Coral Bento Theme",
+            20,
+            380,
+            1240,
+            320,
+            7,
+            "Bảng chi tiết theo mức tiền giao dịch",
+            "Tác giả: Bùi Nhất Phong (bnphongdata)",
             [
                 ("dim_amount_tier", "tier_label_vi", False, "Mức giá trị"),
                 ("fact_transactions", "Tổng Giao Dịch", True, "Số giao dịch"),

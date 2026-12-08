@@ -126,5 +126,5 @@ def test_pbi_pbir_and_tmdl_bindings() -> None:
     assert res["validation_passed"] is True
     assert res["schema_errors"] == 0
     assert res["missing_bindings"] == 0
-    assert res["checked_visuals"] == 26
+    assert res["checked_visuals"] == 30
 
